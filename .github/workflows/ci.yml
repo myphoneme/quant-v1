@@ -1,0 +1,21 @@
+name: ci-insure
+on:
+  pull_request:
+    paths: ["insure/**", ".github/workflows/ci.yml", ".github/workflows/deploy.yml"]
+  push:
+    branches: [main]
+    paths: ["insure/**", ".github/workflows/ci.yml", ".github/workflows/deploy.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r insure/requirements.txt
+      - run: python -m pytest -q insure/tests
+      - run: pip install yamllint shellcheck-py
+      - run: yamllint -d relaxed .github insure/deploy
+      - run: shellcheck insure/deploy/*.sh

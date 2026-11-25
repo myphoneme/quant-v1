@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Regulations{% endblock %}
+{% block content %}
+<h1>IRDAI regulations</h1>
+<table>
+<thead><tr><th>Title</th><th>Circular</th><th>Issued</th><th>Status</th><th>Confidence</th><th>Source</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr><td>{{ r.title }}<br><span class="meta">{{ r.summary or '' }}</span></td><td>{{ r.circular_ref or '-' }}</td><td>{{ r.issued_on or '-' }}</td><td>{{ r.rule_status }}</td><td>{{ r.confidence }}</td><td><a href="{{ r.source_url }}">link</a> <span class="meta">{{ r.retrieved_on }}</span></td></tr>
+{% else %}<tr><td colspan="6">No published regulations yet.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

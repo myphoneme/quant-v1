@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ line }} insurance{% endblock %}
+{% block content %}
+<h1>{{ line|capitalize }} insurance</h1>
+
+<h2>Tools</h2>
+{% for t in tools %}
+  <section><h3>{{ t.name }}</h3><p>{{ t.description or '' }}</p>
+  <p class="meta">Method: {{ t.method or '-' }} · Confidence: {{ t.confidence }}{% if t.source_url %} · <a href="{{ t.source_url }}">source</a>{% endif %}</p></section>
+{% else %}<p>No published tools yet.</p>{% endfor %}
+
+<h2>Products</h2>
+<table>
+<thead><tr><th>Insurer</th><th>Plan</th><th>UIN</th><th>Entry age</th><th>Sum insured</th><th>CSR</th><th>Confidence</th><th>Source</th></tr></thead>
+<tbody>
+{% for p in products %}
+<tr><td>{{ p.insurer }}</td><td>{{ p.plan_name }}</td><td>{{ p.uin or '-' }}</td><td>{{ p.entry_age or '-' }}</td><td>{{ p.sum_insured_range or '-' }}</td><td>{{ p.claim_settlement_ratio or '-' }}</td><td>{{ p.confidence }}</td><td><a href="{{ p.source_url }}">link</a> <span class="meta">{{ p.retrieved_on }}</span></td></tr>
+{% else %}<tr><td colspan="8">No published products yet.</td></tr>{% endfor %}
+</tbody>
+</table>
+
+<h2>Comparisons</h2>
+{% for c in comparisons %}
+  <section><h3>{{ c.title }}</h3><p class="meta">As of {{ c.as_of }} · Inputs: {{ c.inputs }}</p>
+  <div>{{ c.body or '' }}</div>
+  <p class="meta">Sources: {{ c.source_urls }}</p></section>
+{% else %}<p>No published comparisons yet.</p>{% endfor %}
+{% endblock %}

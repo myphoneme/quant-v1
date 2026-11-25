@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Insurance basics by type</h1>
+<ul class="lines">
+{% for l in lines %}
+  <li><a href="{{ url_for('line_page', line=l) }}">{{ l|upper if l == 'pa' or l == 'ci' else l|capitalize }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

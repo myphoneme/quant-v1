@@ -1,0 +1,13 @@
+[Unit]
+Description=Insurance knowledge base (insure.phonemequant.com)
+After=network.target
+
+[Service]
+User=deploy
+WorkingDirectory=/home/workspace/phonemequant/quant-v1/insure
+EnvironmentFile=/home/workspace/phonemequant/quant-v1/insure/.env
+ExecStart=/home/workspace/phonemequant/quant-v1/insure/.venv/bin/gunicorn -w 2 -b 127.0.0.1:5057 wsgi:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

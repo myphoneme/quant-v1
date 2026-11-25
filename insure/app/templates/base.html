@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Insurance Knowledge Base{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a href="{{ url_for('index') }}">Insurance Knowledge Base</a>
+<nav><a href="{{ url_for('regulations') }}">Regulations</a></nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer><p>Information only, not an offer or advice. Read the policy wording and the insurer's brochure before deciding. Figures are dated snapshots.</p></footer>
+</body>
+</html>

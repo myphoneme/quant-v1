@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Admin review queue{% endblock %}
+{% block content %}
+<h1>Review queue (owner only)</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% for table, rows in queue.items() %}
+<h2>{{ table }}</h2>
+{% for r in rows %}
+<form method="post" class="row">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="table" value="{{ table }}">
+  <input type="hidden" name="id" value="{{ r['id'] }}">
+  <span>#{{ r['id'] }} [{{ r['status'] }}] {{ r['title'] if 'title' in r.keys() else (r['plan_name'] if 'plan_name' in r.keys() else r['name']) }}</span>
+  <input name="note" placeholder="note">
+  <button name="to_status" value="checked">checked</button>
+  <button name="to_status" value="published">publish</button>
+  <button name="to_status" value="returned">return</button>
+</form>
+{% else %}<p>Nothing waiting.</p>{% endfor %}
+{% endfor %}
+<h2>Recent changes</h2>
+<table>
+<thead><tr><th>At</th><th>Entity</th><th>ID</th><th>From</th><th>To</th><th>Actor</th><th>Note</th></tr></thead>
+<tbody>
+{% for c in log %}
+<tr><td>{{ c['at'] }}</td><td>{{ c['entity'] }}</td><td>{{ c['entity_id'] }}</td><td>{{ c['from_status'] or '' }}</td><td>{{ c['to_status'] }}</td><td>{{ c['actor'] }}</td><td>{{ c['note'] or '' }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

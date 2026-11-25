@@ -1,0 +1,32 @@
+name: deploy-insure-production
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit SHA on main to deploy"
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production   # set required reviewers = owner in GitHub settings
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+      - name: Check SHA is on main
+        run: git merge-base --is-ancestor "${{ inputs.sha }}" origin/main || (echo "SHA not on main" && exit 1)
+      - name: Install SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+      - name: Deploy and health check
+        run: |
+          ssh "deploy@${{ secrets.DEPLOY_HOST }}" \
+            "/home/workspace/phonemequant/quant-v1/insure/deploy/deploy.sh ${{ inputs.sha }}"
+          for p in / /regulations /line/term; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://insure.phonemequant.com$p")
+            echo "$p -> $code"; [ "$code" = "200" ] || exit 1
+          done
