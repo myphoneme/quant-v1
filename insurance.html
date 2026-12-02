@@ -76,6 +76,13 @@
     .calc-panel, .calc-result { min-width: 0; }
     .calc-result .btn { margin-top: 24px; }
     #enquiry { scroll-margin-top: 90px; }
+    .reminder-panel { grid-column: 1 / -1; }
+    .reminder-grid { grid-template-columns: 1fr 1fr; }
+    .reminder-grid .full { grid-column: 1 / -1; }
+    .hp { position: absolute; left: -9999px; }
+    .calc-result .result-row { gap: 12px; }
+    .calc-result .result-row strong { text-align: right; overflow-wrap: anywhere; font-size: 1.05rem; }
+    @media (max-width: 600px) { .reminder-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .calc-panel, .calc-result { padding: 22px; } .result-hero strong { font-size: 1.9rem; } }
   </style>
 </head>
@@ -158,7 +165,35 @@
           <div class="result-row"><span>Registration year</span><strong id="v-reg_year">—</strong></div>
           <div class="result-row"><span>RTO</span><strong id="v-rto">—</strong></div>
           <div class="result-row"><span>Insurance expiry</span><strong id="v-insurance_expiry">—</strong></div>
+          <div class="result-row"><span>Current insurer</span><strong id="v-insurer">—</strong></div>
+          <div class="result-row"><span>Registration date</span><strong id="v-registration_date">—</strong></div>
+          <div class="result-row"><span>Manufactured</span><strong id="v-manufactured">—</strong></div>
+          <div class="result-row"><span>Vehicle class</span><strong id="v-vehicle_class">—</strong></div>
+          <div class="result-row"><span>Body type</span><strong id="v-body_type">—</strong></div>
+          <div class="result-row"><span>Colour</span><strong id="v-color">—</strong></div>
+          <div class="result-row"><span>Engine (cc)</span><strong id="v-engine_cc">—</strong></div>
+          <div class="result-row"><span>Seats</span><strong id="v-seating">—</strong></div>
+          <div class="result-row"><span>Fitness valid up to</span><strong id="v-fitness_upto">—</strong></div>
+          <div class="result-row"><span>PUC valid up to</span><strong id="v-puc_expiry">—</strong></div>
+          <div class="result-row"><span>Tax paid up to</span><strong id="v-tax_upto">—</strong></div>
           <button type="button" id="vehicle-enquire" class="btn btn-primary btn-block">Enquire about motor insurance</button>
+        </div>
+        <div class="calc-panel reminder-panel">
+          <h3>Remind me before my insurance expires</h3>
+          <form id="reminder-form" class="form-grid reminder-grid" novalidate>
+            <div><label for="r-name">Your name</label><input type="text" id="r-name" maxlength="100" autocomplete="name" /></div>
+            <div><label for="r-mobile">Mobile number</label><input type="tel" id="r-mobile" maxlength="16" autocomplete="tel" /></div>
+            <div><label for="r-email">Email (optional)</label><input type="email" id="r-email" maxlength="120" autocomplete="email" /></div>
+            <div><label for="r-reg">Vehicle registration number</label><input type="text" id="r-reg" maxlength="14" /></div>
+            <div><label for="r-expiry">Insurance expiry date (if you know it)</label><input type="date" id="r-expiry" /></div>
+            <input type="text" id="r-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="checkbox-row full">
+              <input type="checkbox" id="r-consent" />
+              <label for="r-consent">I agree that Phoneme Quant may store these details and contact me by phone, WhatsApp or email about renewing this vehicle's insurance. I can ask for deletion at phonemequant@gmail.com.</label>
+            </div>
+            <button type="submit" id="r-submit" class="btn btn-primary full">Save my reminder</button>
+            <div id="r-status" class="form-status full" role="status"></div>
+          </form>
         </div>
       </div>
       <div class="calc-wrap" id="panel-health" role="tabpanel" aria-labelledby="tab-health" hidden>

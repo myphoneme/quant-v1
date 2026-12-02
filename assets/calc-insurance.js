@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var VEHICLE_API = "https://api.phoneme.in/insure/v1/vehicle/lookup";
+  var REMINDER_API = "https://api.phoneme.in/insure/v1/reminders";
 
   function $(id) { return document.getElementById(id); }
   function fmtINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
@@ -39,7 +40,8 @@
 
   // Motor: vehicle lookup. Never shows sample data when the lookup fails.
   var REG = /^(?=.*\d)[A-Z0-9]{6,11}$/; // the API checks the exact format
-  var FIELDS = ["make", "model", "fuel", "reg_year", "rto", "insurance_expiry"];
+  var FIELDS = ["make", "model", "fuel", "reg_year", "rto", "insurance_expiry", "insurer", "registration_date",
+    "manufactured", "vehicle_class", "body_type", "color", "engine_cc", "seating", "fitness_upto", "puc_expiry", "tax_upto"];
 
   function vehicleStatus(text, kind) {
     var el = $("vehicle-status");
@@ -87,6 +89,9 @@
         if (!data || (!data.make && !data.model)) throw new Error("empty record");
         showVehicle(data);
         vehicleStatus("Details found.", "success");
+        $("r-reg").value = reg;
+        var d = /^(\d{2})-(\d{2})-(\d{4})$/.exec(data.insurance_expiry || "");
+        $("r-expiry").value = d ? d[3] + "-" + d[2] + "-" + d[1] : "";
       })
       .catch(function () {
         vehicleStatus(message + " You can still send us your number in the enquiry form.", "error");
@@ -99,6 +104,41 @@
   $("vehicle-enquire").addEventListener("click", function () {
     var reg = $("reg-no").value.trim().toUpperCase();
     addToEnquiry("Motor insurance enquiry." + (reg ? " Vehicle: " + reg : ""));
+  });
+
+  // Renewal reminder: contact details the owner types in themselves.
+  function reminderStatus(text, kind) {
+    var el = $("r-status");
+    el.textContent = text;
+    el.className = "form-status full show " + kind;
+  }
+  $("reminder-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = {
+      name: $("r-name").value.trim(),
+      mobile: $("r-mobile").value.trim(),
+      email: $("r-email").value.trim() || null,
+      reg_no: $("r-reg").value.trim(),
+      insurance_expiry: $("r-expiry").value || null,
+      consent: $("r-consent").checked,
+      website: $("r-website").value
+    };
+    if (!body.name || !body.mobile || !body.reg_no || !body.consent) {
+      reminderStatus("Please enter your name, mobile number and vehicle number, and tick the consent box.", "error");
+      return;
+    }
+    var button = $("r-submit");
+    button.disabled = true;
+    var failed = "We could not save your reminder. Please try again or message us on WhatsApp.";
+    fetch(REMINDER_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (res) {
+        if (res.status === 400) failed = "Please check your mobile number, email, vehicle number and date.";
+        if (!res.ok) throw new Error("not saved");
+        $("reminder-form").reset();
+        reminderStatus("Saved. We will contact you before your insurance expires.", "success");
+      })
+      .catch(function () { reminderStatus(failed, "error"); })
+      .then(function () { button.disabled = false; });
   });
 
   // Health: future cost of a hospital bill against existing cover.
