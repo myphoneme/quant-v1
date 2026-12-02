@@ -141,7 +141,10 @@
             <div>
               <label for="reg-no">Vehicle registration number</label>
               <input type="text" id="reg-no" maxlength="14" autocomplete="off" placeholder="UP16 AB 1234" />
-              <p class="field-hint">Only check a vehicle you own or are authorised to enquire about.</p>
+              </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="vehicle-consent" />
+              <label for="vehicle-consent">I own this vehicle or am authorised to check it, and I consent to its registration details being fetched from a third-party verification service.</label>
             </div>
             <button type="submit" id="vehicle-submit" class="btn btn-primary btn-block">Check vehicle</button>
             <div id="vehicle-status" class="form-status" role="status"></div>

@@ -38,7 +38,7 @@
   }
 
   // Motor: vehicle lookup. Never shows sample data when the lookup fails.
-  var REG = /^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})$/;
+  var REG = /^(?=.*\d)[A-Z0-9]{6,11}$/; // the API checks the exact format
   var FIELDS = ["make", "model", "fuel", "reg_year", "rto", "insurance_expiry"];
 
   function vehicleStatus(text, kind) {
@@ -59,19 +59,24 @@
       vehicleStatus("Enter a valid registration number, for example UP16AB1234.", "error");
       return;
     }
+    if (!$("vehicle-consent").checked) {
+      vehicleStatus("Please tick the consent box to check this vehicle.", "error");
+      return;
+    }
     var button = $("vehicle-submit");
     button.disabled = true;
     vehicleStatus("Checking…", "success");
     var abort = new AbortController();
-    var timer = setTimeout(function () { abort.abort(); }, 10000);
+    var timer = setTimeout(function () { abort.abort(); }, 35000);
     var message = "Vehicle lookup is not available right now.";
     fetch(VEHICLE_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reg_no: reg }),
+      body: JSON.stringify({ reg_no: reg, consent: true }),
       signal: abort.signal
     })
       .then(function (res) {
+        if (res.status === 400) message = "Please check the registration number.";
         if (res.status === 404) message = "No record was found for this number.";
         if (res.status === 429) message = "Too many checks. Please try again later.";
         if (!res.ok) throw new Error("lookup failed");
