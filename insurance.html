@@ -84,6 +84,13 @@
     .calc-result .result-row strong { text-align: right; overflow-wrap: anywhere; font-size: 1.05rem; }
     @media (max-width: 600px) { .reminder-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .calc-panel, .calc-result { padding: 22px; } .result-hero strong { font-size: 1.9rem; } }
+    .ins-intro { padding: 16px 0 0; }
+    .ins-intro .breadcrumb { margin-bottom: 8px; }
+    .ins-intro h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .ins-intro .lede { max-width: none; font-size: 1rem; margin-bottom: 0; }
+    .ins-tools { padding-top: 16px; }
+    .ins-tools .tabs { margin-bottom: 18px; }
+    @media (max-width: 600px) { .ins-intro h1 { font-size: 1.35rem; } .ins-intro .lede { font-size: 0.9rem; } }
   </style>
 </head>
 <body>
@@ -129,16 +136,15 @@
     </div>
   </header>
   <main id="main">
-  <section class="section-tight">
+  <section class="ins-intro">
     <div class="container">
       <p class="breadcrumb"><a href="index.html">Home</a> / Insurance</p>
-      <span class="eyebrow">Insurance Distribution</span>
-      <h1 style="font-size:2.2rem;">Insurance: check your details, estimate your cover</h1>
+      <h1>Insurance: check your details, estimate your cover</h1>
       <p class="lede">Plain calculators for health and term cover, and a vehicle check for motor enquiries. Not a quote or a recommendation.</p>
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tight ins-tools">
     <div class="container">
       <div class="tabs" role="tablist" aria-label="Insurance type"><button type="button" role="tab" id="tab-motor" data-tab="motor" aria-controls="panel-motor" aria-selected="true" tabindex="0">Motor</button><button type="button" role="tab" id="tab-health" data-tab="health" aria-controls="panel-health" aria-selected="false" tabindex="-1">Health</button><button type="button" role="tab" id="tab-term" data-tab="term" aria-controls="panel-term" aria-selected="false" tabindex="-1">Term life</button></div>
       <div class="calc-wrap" id="panel-motor" role="tabpanel" aria-labelledby="tab-motor">
