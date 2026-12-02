@@ -3,9 +3,40 @@
   "use strict";
   var VEHICLE_API = "https://api.phoneme.in/insure/v1/vehicle/lookup";
   var REMINDER_API = "https://api.phoneme.in/insure/v1/reminders";
+  var CONFIG_API = "https://api.phoneme.in/insure/v1/config";
 
   function $(id) { return document.getElementById(id); }
   function fmtINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  // CAPTCHA (Cloudflare Turnstile). Shown only when the API says it is switched on.
+  var captcha = {}; // box id -> widget id
+  fetch(CONFIG_API)
+    .then(function (res) { return res.json(); })
+    .then(function (config) {
+      if (!config.turnstile_site_key) return;
+      var script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = function () {
+        ["vehicle-captcha", "r-captcha"].forEach(function (id) {
+          captcha[id] = window.turnstile.render("#" + id, { sitekey: config.turnstile_site_key });
+        });
+      };
+      document.head.appendChild(script);
+    })
+    .catch(function () {}); // the API still refuses requests that need a token
+
+  function postHeaders(box) {
+    var headers = { "Content-Type": "application/json" };
+    var token = box in captcha ? window.turnstile.getResponse(captcha[box]) : "";
+    if (token) headers["X-Turnstile-Token"] = token;
+    return headers;
+  }
+  function captchaPending(box) {
+    return box in captcha && !window.turnstile.getResponse(captcha[box]);
+  }
+  function resetCaptcha(box) { // each token works once
+    if (box in captcha) window.turnstile.reset(captcha[box]);
+  }
 
   // Tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
@@ -65,6 +96,10 @@
       vehicleStatus("Please tick the consent box to check this vehicle.", "error");
       return;
     }
+    if (captchaPending("vehicle-captcha")) {
+      vehicleStatus("Please complete the security check.", "error");
+      return;
+    }
     var button = $("vehicle-submit");
     button.disabled = true;
     vehicleStatus("Checking…", "success");
@@ -73,12 +108,13 @@
     var message = "Vehicle lookup is not available right now.";
     fetch(VEHICLE_API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: postHeaders("vehicle-captcha"),
       body: JSON.stringify({ reg_no: reg, consent: true }),
       signal: abort.signal
     })
       .then(function (res) {
         if (res.status === 400) message = "Please check the registration number.";
+        if (res.status === 403) message = "The security check failed. Please refresh the page and try again.";
         if (res.status === 404) message = "No record was found for this number.";
         if (res.status === 429) message = "Too many checks. Please try again later.";
         if (!res.ok) throw new Error("lookup failed");
@@ -98,6 +134,7 @@
       })
       .then(function () {
         clearTimeout(timer);
+        resetCaptcha("vehicle-captcha");
         button.disabled = false;
       });
   });
@@ -127,18 +164,26 @@
       reminderStatus("Please enter your name, mobile number and vehicle number, and tick the consent box.", "error");
       return;
     }
+    if (captchaPending("r-captcha")) {
+      reminderStatus("Please complete the security check.", "error");
+      return;
+    }
     var button = $("r-submit");
     button.disabled = true;
     var failed = "We could not save your reminder. Please try again or message us on WhatsApp.";
-    fetch(REMINDER_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    fetch(REMINDER_API, { method: "POST", headers: postHeaders("r-captcha"), body: JSON.stringify(body) })
       .then(function (res) {
         if (res.status === 400) failed = "Please check your mobile number, email, vehicle number and date.";
+        if (res.status === 403) failed = "The security check failed. Please refresh the page and try again.";
         if (!res.ok) throw new Error("not saved");
         $("reminder-form").reset();
         reminderStatus("Saved. We will contact you before your insurance expires.", "success");
       })
       .catch(function () { reminderStatus(failed, "error"); })
-      .then(function () { button.disabled = false; });
+      .then(function () {
+        resetCaptcha("r-captcha");
+        button.disabled = false;
+      });
   });
 
   // Health: future cost of a hospital bill against existing cover.
