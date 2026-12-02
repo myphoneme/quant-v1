@@ -1,0 +1,153 @@
+// Phoneme Quant: insurance page (tabs, vehicle lookup, cover estimates).
+(function () {
+  "use strict";
+  var VEHICLE_API = "https://api.phoneme.in/insure/v1/vehicle/lookup";
+
+  function $(id) { return document.getElementById(id); }
+  function fmtINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      selectTab(tab);
+      history.replaceState(null, "", "#" + tab.dataset.tab);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  tabs.forEach(function (tab) {
+    if (location.hash === "#" + tab.dataset.tab) selectTab(tab);
+  });
+
+  function addToEnquiry(text) {
+    $("message").value = text;
+    $("enquiry").scrollIntoView();
+    $("name").focus({ preventScroll: true });
+  }
+
+  // Motor: vehicle lookup. Never shows sample data when the lookup fails.
+  var REG = /^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})$/;
+  var FIELDS = ["make", "model", "fuel", "reg_year", "rto", "insurance_expiry"];
+
+  function vehicleStatus(text, kind) {
+    var el = $("vehicle-status");
+    el.textContent = text;
+    el.className = "form-status show " + kind;
+  }
+  function showVehicle(data) {
+    FIELDS.forEach(function (key) {
+      $("v-" + key).textContent = data && data[key] ? String(data[key]) : "—";
+    });
+  }
+  $("vehicle-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var reg = $("reg-no").value.toUpperCase().replace(/[\s-]/g, "");
+    showVehicle(null);
+    if (!REG.test(reg)) {
+      vehicleStatus("Enter a valid registration number, for example UP16AB1234.", "error");
+      return;
+    }
+    var button = $("vehicle-submit");
+    button.disabled = true;
+    vehicleStatus("Checking…", "success");
+    var abort = new AbortController();
+    var timer = setTimeout(function () { abort.abort(); }, 10000);
+    var message = "Vehicle lookup is not available right now.";
+    fetch(VEHICLE_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reg_no: reg }),
+      signal: abort.signal
+    })
+      .then(function (res) {
+        if (res.status === 404) message = "No record was found for this number.";
+        if (res.status === 429) message = "Too many checks. Please try again later.";
+        if (!res.ok) throw new Error("lookup failed");
+        return res.json();
+      })
+      .then(function (data) {
+        // A response without a make or model is not a usable record.
+        if (!data || (!data.make && !data.model)) throw new Error("empty record");
+        showVehicle(data);
+        vehicleStatus("Details found.", "success");
+      })
+      .catch(function () {
+        vehicleStatus(message + " You can still send us your number in the enquiry form.", "error");
+      })
+      .then(function () {
+        clearTimeout(timer);
+        button.disabled = false;
+      });
+  });
+  $("vehicle-enquire").addEventListener("click", function () {
+    var reg = $("reg-no").value.trim().toUpperCase();
+    addToEnquiry("Motor insurance enquiry." + (reg ? " Vehicle: " + reg : ""));
+  });
+
+  // Health: future cost of a hospital bill against existing cover.
+  var healthSummary = "";
+  function health() {
+    var bill = +$("h-bill").value, rate = +$("h-inflation").value;
+    var years = +$("h-years").value, cover = +$("h-cover").value;
+    var future = bill * Math.pow(1 + rate / 100, years);
+    var gap = Math.max(future - cover, 0);
+    var period = years + (years === 1 ? " year" : " years");
+    $("h-bill-val").textContent = fmtINR(bill);
+    $("h-inflation-val").textContent = rate + "%";
+    $("h-years-val").textContent = period;
+    $("h-cover-val").textContent = fmtINR(cover);
+    $("h-future").textContent = fmtINR(future);
+    $("h-existing").textContent = "− " + fmtINR(cover);
+    $("h-gap").textContent = fmtINR(gap);
+    healthSummary = "Estimated cover gap " + fmtINR(gap) + " (" + period + " ahead).";
+  }
+  $("health-enquire").addEventListener("click", function () {
+    var members = [];
+    document.querySelectorAll("[data-member]").forEach(function (row) {
+      var box = row.querySelector('input[type="checkbox"]');
+      var age = row.querySelector('input[type="number"]').value;
+      if (box.checked) members.push(box.value + (age ? " (" + age + ")" : ""));
+    });
+    var pin = $("h-pincode").value.trim();
+    addToEnquiry("Health insurance enquiry." +
+      (members.length ? " Members: " + members.join(", ") + "." : "") +
+      (pin ? " Pincode: " + pin + "." : "") + " " + healthSummary);
+  });
+
+  // Term: income multiple plus loans, less existing cover.
+  var termSummary = "";
+  function term() {
+    var age = +$("t-age").value, income = +$("t-income").value;
+    var loans = +$("t-loans").value, cover = +$("t-cover").value;
+    var multiple = 60 - age > 25 ? 15 : 12;
+    var estimate = Math.max(income * multiple + loans - cover, 0);
+    $("t-age-val").textContent = age + " years";
+    $("t-income-val").textContent = fmtINR(income);
+    $("t-loans-val").textContent = fmtINR(loans);
+    $("t-cover-val").textContent = fmtINR(cover);
+    $("t-estimate").textContent = fmtINR(estimate);
+    $("t-multiple").textContent = multiple + " × annual income";
+    $("t-replace").textContent = fmtINR(income * multiple);
+    $("t-loans-row").textContent = "+ " + fmtINR(loans);
+    $("t-cover-row").textContent = "− " + fmtINR(cover);
+    termSummary = "Term insurance enquiry. Estimated cover " + fmtINR(estimate) + ".";
+  }
+  $("term-enquire").addEventListener("click", function () { addToEnquiry(termSummary); });
+
+  ["h-bill", "h-inflation", "h-years", "h-cover"].forEach(function (id) { $(id).addEventListener("input", health); });
+  ["t-age", "t-income", "t-loans", "t-cover"].forEach(function (id) { $(id).addEventListener("input", term); });
+  health();
+  term();
+})();

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insurance Cover Estimator and Enquiry | Phoneme Quant</title>
+  <meta name="description" content="Estimate term and health insurance cover and send an insurance enquiry. Illustrative only, not a quote or advice." />
+  <link rel="canonical" href="https://phonemequant.com/insurance.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Phoneme Quant" />
+  <meta property="og:title" content="Insurance Cover Estimator and Enquiry | Phoneme Quant" />
+  <meta property="og:description" content="Estimate term and health insurance cover and send an insurance enquiry. Illustrative only, not a quote or advice." />
+  <meta property="og:url" content="https://phonemequant.com/insurance.html" />
+  <meta property="og:image" content="https://phonemequant.com/assets/phonemequant-mark-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Insurance Cover Estimator and Enquiry | Phoneme Quant" />
+  <meta name="twitter:description" content="Estimate term and health insurance cover and send an insurance enquiry. Illustrative only, not a quote or advice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/calc-insurance.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this an insurance quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The figures are estimates from the numbers you enter. Premiums, eligibility and cover are decided only by the insurer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the term cover estimate worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Annual income is multiplied by 15 if you have more than 25 years to age 60, otherwise by 12. Outstanding loans are added and existing life cover is subtracted. It is a rule of thumb that does not separately account for inflation, savings or expenses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the health estimate worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bill amount you enter is increased each year by the inflation rate you choose. Your existing health cover is then subtracted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who distributes the insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Insurance is distributed through NJ Insurance Brokers Private Limited, Insurance Certificate No. POSPN72044."
+      }
+    }
+  ]
+}
+</script>
+  <style>
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--pq-border); margin-bottom: 28px; }
+    .tabs button { flex: 1; max-width: 200px; min-height: 48px; padding: 10px 8px; background: none; border: 0; border-bottom: 3px solid transparent; font: 700 1rem var(--font-display); color: var(--pq-text-muted); cursor: pointer; }
+    .tabs button[aria-selected="true"] { color: var(--pq-navy); border-bottom-color: var(--pq-orange); }
+    .tabs button:focus-visible { outline: 3px solid rgba(255,107,39,0.5); }
+    .calc-wrap[hidden] { display: none; }
+    .member-row { display: grid; grid-template-columns: 20px 1fr 90px; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .member-row input[type="checkbox"] { width: 20px; height: 20px; min-height: auto; padding: 0; }
+    .member-row label { margin: 0; }
+    .calc-panel, .calc-result { min-width: 0; }
+    .calc-result .btn { margin-top: 24px; }
+    #enquiry { scroll-margin-top: 90px; }
+    @media (max-width: 600px) { .calc-panel, .calc-result { padding: 22px; } .result-hero strong { font-size: 1.9rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html" aria-label="Phoneme Quant home">
+        <img src="assets/phonemequant-mark-64.png" alt="Phoneme Quant logo" width="40" height="40" />
+        <span class="brand-text">PHONEME <span>QUANT</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <div class="nav-dropdown">
+          <a href="#" onclick="return false;" aria-haspopup="true">Tools &amp; Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="nav-dropdown-panel">
+              <a href="sip-calculator.html"><strong>SIP Calculator</strong><small>Estimate mutual fund SIP returns</small></a>
+              <a href="emi-calculator.html"><strong>Loan EMI Calculator</strong><small>Personal, home & car loan EMI</small></a>
+              <a href="income-tax-calculator.html"><strong>Income Tax Calculator</strong><small>Old vs New regime, FY 2025-26</small></a>
+              <a href="equity-account-opening.html"><strong>How Equity Account Opening Works</strong><small>Step-by-step via Kotak Neo</small></a>
+              <a href="insurance-guide.html"><strong>Term vs Health Insurance Guide</strong><small>Plain-language starter guide</small></a>
+          </div>
+        </div>
+        <a href="index.html#disclosures">Disclosures</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="index.html#contact">Contact Team</a>
+        <a class="btn btn-primary" href="index.html#contact">Get Started</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+    <div class="container mobile-panel">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="emi-calculator.html">Loan EMI Calculator</a>
+      <a href="income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="equity-account-opening.html">How Equity Account Opening Works</a>
+      <a href="insurance-guide.html">Term vs Health Insurance Guide</a>
+      <a href="index.html#disclosures">Disclosures</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </header>
+  <main id="main">
+  <section class="section-tight">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Insurance</p>
+      <span class="eyebrow">Insurance Distribution</span>
+      <h1 style="font-size:2.2rem;">Insurance: check your details, estimate your cover</h1>
+      <p class="lede">Plain calculators for health and term cover, and a vehicle check for motor enquiries. Not a quote or a recommendation.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="tabs" role="tablist" aria-label="Insurance type"><button type="button" role="tab" id="tab-motor" data-tab="motor" aria-controls="panel-motor" aria-selected="true" tabindex="0">Motor</button><button type="button" role="tab" id="tab-health" data-tab="health" aria-controls="panel-health" aria-selected="false" tabindex="-1">Health</button><button type="button" role="tab" id="tab-term" data-tab="term" aria-controls="panel-term" aria-selected="false" tabindex="-1">Term life</button></div>
+      <div class="calc-wrap" id="panel-motor" role="tabpanel" aria-labelledby="tab-motor">
+        <div class="calc-panel">
+          <h3>Check your vehicle details</h3>
+          <form id="vehicle-form" class="form-grid" novalidate>
+            <div>
+              <label for="reg-no">Vehicle registration number</label>
+              <input type="text" id="reg-no" maxlength="14" autocomplete="off" placeholder="UP16 AB 1234" />
+              <p class="field-hint">Only check a vehicle you own or are authorised to enquire about.</p>
+            </div>
+            <button type="submit" id="vehicle-submit" class="btn btn-primary btn-block">Check vehicle</button>
+            <div id="vehicle-status" class="form-status" role="status"></div>
+          </form>
+        </div>
+        <div class="calc-result">
+          <h3>Vehicle details</h3>
+          <div class="result-row"><span>Make</span><strong id="v-make">—</strong></div>
+          <div class="result-row"><span>Model</span><strong id="v-model">—</strong></div>
+          <div class="result-row"><span>Fuel</span><strong id="v-fuel">—</strong></div>
+          <div class="result-row"><span>Registration year</span><strong id="v-reg_year">—</strong></div>
+          <div class="result-row"><span>RTO</span><strong id="v-rto">—</strong></div>
+          <div class="result-row"><span>Insurance expiry</span><strong id="v-insurance_expiry">—</strong></div>
+          <button type="button" id="vehicle-enquire" class="btn btn-primary btn-block">Enquire about motor insurance</button>
+        </div>
+      </div>
+      <div class="calc-wrap" id="panel-health" role="tabpanel" aria-labelledby="tab-health" hidden>
+        <div class="calc-panel">
+          <h3>Your health cover details</h3>
+          <div class="form-grid">
+            <fieldset style="border:0;padding:0;margin:0;min-width:0;">
+              <legend style="font-weight:600;margin-bottom:8px;">Family members (added to your enquiry, not used in the estimate)</legend>
+              <div class="member-row" data-member>
+                <input type="checkbox" id="m-self" value="Self" checked />
+                <label for="m-self">Self</label>
+                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Self age" />
+              </div>
+              <div class="member-row" data-member>
+                <input type="checkbox" id="m-spouse" value="Spouse" />
+                <label for="m-spouse">Spouse</label>
+                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Spouse age" />
+              </div>
+              <div class="member-row" data-member>
+                <input type="checkbox" id="m-child" value="Child" />
+                <label for="m-child">Child</label>
+                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Child age" />
+              </div>
+              <div class="member-row" data-member>
+                <input type="checkbox" id="m-parent" value="Parent" />
+                <label for="m-parent">Parent</label>
+                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Parent age" />
+              </div>
+            </fieldset>
+            <div>
+              <label for="h-pincode">City pincode (optional)</label>
+              <input type="text" id="h-pincode" maxlength="6" inputmode="numeric" />
+            </div>
+            <div>
+              <label for="h-bill">Hospital bill you want to cover today: <strong id="h-bill-val"></strong></label>
+              <input type="range" id="h-bill" min="100000" max="5000000" step="100000" value="1000000" />
+              <div class="range-row"><span>₹1 lakh</span><span>₹50 lakh</span></div>
+            </div>
+            <div>
+              <label for="h-inflation">Assumed yearly medical inflation: <strong id="h-inflation-val"></strong></label>
+              <input type="range" id="h-inflation" min="0" max="20" step="1" value="10" />
+              <div class="range-row"><span>0%</span><span>20%</span></div>
+            </div>
+            <div>
+              <label for="h-years">Years ahead: <strong id="h-years-val"></strong></label>
+              <input type="range" id="h-years" min="0" max="20" step="1" value="5" />
+              <div class="range-row"><span>0</span><span>20 years</span></div>
+            </div>
+            <div>
+              <label for="h-cover">Existing health cover: <strong id="h-cover-val"></strong></label>
+              <input type="range" id="h-cover" min="0" max="5000000" step="100000" value="500000" />
+              <div class="range-row"><span>None</span><span>₹50 lakh</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="result-hero"><span>Estimated cover gap</span><strong id="h-gap"></strong></div>
+          <div class="result-row"><span>Estimated future bill</span><strong id="h-future">—</strong></div>
+          <div class="result-row"><span>Less existing cover</span><strong id="h-existing">—</strong></div>
+          <button type="button" id="health-enquire" class="btn btn-primary btn-block">Add to my enquiry</button>
+        </div>
+      </div>
+      <div class="calc-wrap" id="panel-term" role="tabpanel" aria-labelledby="tab-term" hidden>
+        <div class="calc-panel">
+          <h3>Your term cover details</h3>
+          <div class="form-grid">
+            <div>
+              <label for="t-age">Current age: <strong id="t-age-val"></strong></label>
+              <input type="range" id="t-age" min="21" max="55" step="1" value="32" />
+              <div class="range-row"><span>21</span><span>55</span></div>
+            </div>
+            <div>
+              <label for="t-income">Annual income: <strong id="t-income-val"></strong></label>
+              <input type="range" id="t-income" min="300000" max="10000000" step="100000" value="1500000" />
+              <div class="range-row"><span>₹3 lakh</span><span>₹1 crore</span></div>
+            </div>
+            <div>
+              <label for="t-loans">Outstanding loans: <strong id="t-loans-val"></strong></label>
+              <input type="range" id="t-loans" min="0" max="20000000" step="100000" value="3500000" />
+              <div class="range-row"><span>None</span><span>₹2 crore</span></div>
+            </div>
+            <div>
+              <label for="t-cover">Existing life cover: <strong id="t-cover-val"></strong></label>
+              <input type="range" id="t-cover" min="0" max="50000000" step="500000" value="0" />
+              <div class="range-row"><span>None</span><span>₹5 crore</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="result-hero"><span>Estimated term cover</span><strong id="t-estimate"></strong></div>
+          <div class="result-row"><span id="t-multiple"></span><strong id="t-replace"></strong></div>
+          <div class="result-row"><span>Outstanding loans</span><strong id="t-loans-row">—</strong></div>
+          <div class="result-row"><span>Existing life cover</span><strong id="t-cover-row">—</strong></div>
+          <button type="button" id="term-enquire" class="btn btn-primary btn-block">Add to my enquiry</button>
+        </div>
+      </div>
+      <p class="field-hint" style="margin-top:18px;">Illustrative only. Insurance is the subject matter of solicitation. Distributed through NJ Insurance Brokers Private Limited, Insurance Certificate No. POSPN72044. Policy issuance, underwriting and claims are decided solely by the respective insurer.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="enquiry">
+    <div class="container" style="max-width:720px;">
+      <h2>Send an insurance enquiry</h2>
+      <p>Your enquiry opens in WhatsApp for you to review before sending.</p>
+      <div class="calc-panel">
+          <form id="contact-form" class="form-grid" novalidate>
+            <div>
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="contact">Phone or email</label>
+              <input type="text" id="contact" name="contact" placeholder="e.g. 98765xxxxx or you@email.com" required />
+            </div>
+            <div>
+              <label for="interest">I'm interested in</label>
+              <select id="interest" name="interest">
+                <option value="">Select a product</option>
+                <option>Equity Broking Support</option>
+                <option>Mutual Fund Distribution</option>
+                <option selected>Insurance Distribution</option>
+                <option>Loan Referral Assistance</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for="message">Message (optional)</label>
+              <textarea id="message" name="message" placeholder="Tell us a bit more about what you need"></textarea>
+              <p class="field-hint">Please do not include PAN, Aadhaar, passwords or OTPs here.</p>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="consent" name="consent" required />
+              <label for="consent">I understand Phoneme Quant is a distribution/referral business and this form is only to start a conversation, not to submit KYC or account details.</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Send Query via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+            <div id="form-status" class="form-status" role="status"></div>
+          </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-bottom:24px;">Frequently asked questions</h2>
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" tabindex="0" role="button" aria-controls="faq-0">Is this an insurance quote? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+          <div class="faq-a" id="faq-0"><p>No. The figures are estimates from the numbers you enter. Premiums, eligibility and cover are decided only by the insurer.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" tabindex="0" role="button" aria-controls="faq-1">How is the term cover estimate worked out? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+          <div class="faq-a" id="faq-1"><p>Annual income is multiplied by 15 if you have more than 25 years to age 60, otherwise by 12. Outstanding loans are added and existing life cover is subtracted. It is a rule of thumb that does not separately account for inflation, savings or expenses.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" tabindex="0" role="button" aria-controls="faq-2">How is the health estimate worked out? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+          <div class="faq-a" id="faq-2"><p>The bill amount you enter is increased each year by the inflation rate you choose. Your existing health cover is then subtracted.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" tabindex="0" role="button" aria-controls="faq-3">Who distributes the insurance? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+          <div class="faq-a" id="faq-3"><p>Insurance is distributed through NJ Insurance Brokers Private Limited, Insurance Certificate No. POSPN72044.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="assets/phonemequant-mark-64.png" alt="Phoneme Quant logo" width="40" height="40" />
+            <strong>Phoneme Quant</strong>
+          </div>
+          <p>Equity broking support, mutual fund and insurance distribution, and loan referral assistance in the disclosed capacity. No PMS, investment advisory or research services are offered.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" aria-label="Phoneme Quant on Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37a4 4 0 1 1-7.914 1.174A4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="https://facebook.com" aria-label="Phoneme Quant on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="https://linkedin.com" aria-label="Phoneme Quant on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Tools &amp; Guides</h4>
+          <ul>
+            <li><a href="sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="emi-calculator.html">Loan EMI Calculator</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="equity-account-opening.html">How Equity Account Opening Works</a></li>
+            <li><a href="insurance-guide.html">Term vs Health Insurance Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li>Unit No - 614, Tower B, Advant IT Park, Sector 142, Noida, Uttar Pradesh 201305</li>
+            <li><a href="tel:+918527095766">+91 85270 95766</a></li>
+            <li><a href="mailto:phonemequant@gmail.com">phonemequant@gmail.com</a></li>
+            <li><a href="index.html#disclosures">Regulatory disclosures</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Phoneme Quant Private Limited. All rights reserved. GST: 09AANCP8175H1ZQ
+      </div>
+    </div>
+  </footer>
+  <a class="float-cta" href="https://wa.me/918527095766?text=Hello%20Phoneme%20Quant%2C%20I%20have%20a%20query." target="_blank" rel="noopener" aria-label="Chat with Phoneme Quant on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.25-8.22 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.53-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31s-.87.85-.87 2.08.89 2.41 1.02 2.58c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg> <span>Chat on WhatsApp</span>
+  </a>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
