@@ -5,6 +5,13 @@
   var REMINDER_API = "https://api.phoneme.in/insure/v1/reminders";
   var CONFIG_API = "https://api.phoneme.in/insure/v1/config";
 
+  // On http, move to https as soon as the certificate is trusted (the request fails until then).
+  if (location.protocol === "http:" && location.hostname === "insure.phonemequant.com") {
+    fetch("https://" + location.host + "/robots.txt", { mode: "no-cors", cache: "no-store" })
+      .then(function () { location.replace("https://" + location.host + location.pathname + location.search + location.hash); })
+      .catch(function () {});
+  }
+
   function $(id) { return document.getElementById(id); }
   function fmtINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
 
@@ -203,17 +210,125 @@
     $("h-gap").textContent = fmtINR(gap);
     healthSummary = "Estimated cover gap " + fmtINR(gap) + " (" + period + " ahead).";
   }
-  $("health-enquire").addEventListener("click", function () {
-    var members = [];
-    document.querySelectorAll("[data-member]").forEach(function (row) {
-      var box = row.querySelector('input[type="checkbox"]');
-      var age = row.querySelector('input[type="number"]').value;
-      if (box.checked) members.push(box.value + (age ? " (" + age + ")" : ""));
+  // Health: family, suggested cover and add-ons. Nothing here leaves the browser.
+  var members = ["Self", "Spouse", "Son", "Daughter", "Father", "Mother"].map(function (name) {
+    return { name: name, on: name === "Self", age: "" };
+  });
+  var CONDITIONS = ["Diabetes", "Hypertension", "Thyroid", "Asthma"];
+  var conditions = {};
+  var COVERS = [500000, 1000000, 1500000, 2500000, 5000000];
+  var chosenCover = 0; // 0 = follow the suggestion
+  var ADDONS = [
+    ["Consumables cover", "Pays for items usually left out of a claim, such as gloves, PPE kits, syringes and other disposables."],
+    ["Super bonus / claim booster", "Grows your bonus cover at renewal, in some policies even after a claim, to help keep up with medical costs."],
+    ["Pre-existing disease wait reduction", "Shortens the waiting period for declared conditions, subject to the insurer's underwriting and eligibility."]
+  ];
+
+  function el(tag, text) {
+    var node = document.createElement(tag);
+    if (text) node.textContent = text;
+    return node;
+  }
+  function lakh(n) { return n >= 10000000 ? n / 10000000 + " crore" : n / 100000 + " lakh"; }
+  function chip(box, text, on, click) {
+    var button = el("button", text);
+    button.type = "button";
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    button.addEventListener("click", function () {
+      click(button);
+      if (button.isConnected) return;
+      // the group was redrawn: keep keyboard focus on the same choice
+      Array.prototype.forEach.call($(box).children, function (b) {
+        if (b.textContent === text) b.focus();
+      });
     });
+    $(box).appendChild(button);
+  }
+  function chosen() { return members.filter(function (m) { return m.on; }); }
+  function suggestedCover() {
+    var list = chosen();
+    var metro = /^(110|122|201|202|400|401|411)/.test($("h-pincode").value.trim());
+    if (list.length >= 3 && list.some(function (m) { return +m.age >= 60; })) return 2500000;
+    return list.length >= 3 || metro ? 1500000 : 1000000;
+  }
+  function renderCover() {
+    var suggested = suggestedCover();
+    $("h-suggest").textContent = "₹" + lakh(suggested);
+    $("h-si").textContent = "";
+    COVERS.forEach(function (amount) {
+      chip("h-si", "₹" + lakh(amount), amount === (chosenCover || suggested), function () {
+        chosenCover = amount;
+        renderCover();
+      });
+    });
+  }
+  function renderMembers() {
+    $("h-members").textContent = "";
+    $("h-ages").textContent = "";
+    members.forEach(function (m) {
+      chip("h-members", m.name, m.on, function () {
+        m.on = !m.on;
+        renderMembers();
+      });
+      if (!m.on) return;
+      var label = el("label", m.name + " age");
+      var input = el("input");
+      input.type = "number";
+      input.min = 0;
+      input.max = 100;
+      input.inputMode = "numeric";
+      input.value = m.age;
+      input.addEventListener("input", function () {
+        m.age = input.value;
+        renderCover();
+      });
+      label.appendChild(input);
+      $("h-ages").appendChild(label);
+    });
+    renderCover();
+  }
+  $("h-add").addEventListener("click", function () {
+    if (members.length >= 12) return;
+    var base = $("h-extra").value;
+    var name = base;
+    var n = 1;
+    while (members.some(function (m) { return m.name === name; })) name = base + " " + ++n;
+    members.push({ name: name, on: true, age: "" });
+    renderMembers();
+  });
+  CONDITIONS.forEach(function (name) {
+    chip("h-conditions", name, false, function (button) {
+      conditions[name] = !conditions[name];
+      button.setAttribute("aria-pressed", conditions[name] ? "true" : "false");
+    });
+  });
+  ADDONS.forEach(function (addon) {
+    var label = el("label");
+    label.className = "addon";
+    var box = el("input");
+    box.type = "checkbox";
+    box.value = addon[0];
+    var text = el("span", addon[0]);
+    text.appendChild(el("small", addon[1]));
+    label.appendChild(box);
+    label.appendChild(text);
+    $("h-addons").appendChild(label);
+  });
+  $("h-pincode").addEventListener("input", renderCover);
+  renderMembers();
+
+  $("health-enquire").addEventListener("click", function () {
+    var people = chosen().map(function (m) { return m.name + (m.age ? " (" + m.age + ")" : ""); });
+    var health = CONDITIONS.filter(function (name) { return conditions[name]; });
+    var addons = Array.prototype.map.call($("h-addons").querySelectorAll("input:checked"), function (box) { return box.value; });
     var pin = $("h-pincode").value.trim();
     addToEnquiry("Health insurance enquiry." +
-      (members.length ? " Members: " + members.join(", ") + "." : "") +
-      (pin ? " Pincode: " + pin + "." : "") + " " + healthSummary);
+      (people.length ? " Members: " + people.join(", ") + "." : "") +
+      (pin ? " Pincode: " + pin + "." : "") +
+      (health.length ? " Pre-existing: " + health.join(", ") + "." : "") +
+      " Cover: ₹" + lakh(chosenCover || suggestedCover()) + "." +
+      (addons.length ? " Add-ons: " + addons.join(", ") + "." : "") +
+      " " + healthSummary);
   });
 
   // Term: income multiple plus loans, less existing cover.

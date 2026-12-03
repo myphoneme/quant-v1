@@ -1,0 +1,14 @@
+# Rules inside <IfModule mod_rewrite.c> of the live .htaccess, before Force HTTPS:
+  # --- insure.phonemequant.com: served on http and https, no forced https ---
+  RewriteCond %{HTTP_HOST} ^insure\.phonemequant\.com$ [NC]
+  RewriteCond %{THE_REQUEST} \s/insurance\.html[\s?]
+  RewriteRule ^insurance\.html$ / [L,R=302]
+  RewriteCond %{HTTP_HOST} ^insure\.phonemequant\.com$ [NC]
+  RewriteRule ^$ insurance.html [L]
+  # old address -> new one (http until the certificate is installed; the page upgrades itself)
+  RewriteCond %{HTTP_HOST} ^(www\.)?phonemequant\.com$ [NC]
+  RewriteRule ^insurance\.html$ http://insure.phonemequant.com/ [L,R=302]
+
+
+# and add above the Force HTTPS condition:
+  RewriteCond %{HTTP_HOST} !^insure\.phonemequant\.com$ [NC]

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Insurance Cover Estimator and Enquiry | Phoneme Quant</title>
   <meta name="description" content="Estimate term and health insurance cover and send an insurance enquiry. Illustrative only, not a quote or advice." />
-  <link rel="canonical" href="https://phonemequant.com/insurance.html" />
+  <link rel="canonical" href="https://insure.phonemequant.com/" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Phoneme Quant" />
   <meta property="og:title" content="Insurance Cover Estimator and Enquiry | Phoneme Quant" />
   <meta property="og:description" content="Estimate term and health insurance cover and send an insurance enquiry. Illustrative only, not a quote or advice." />
-  <meta property="og:url" content="https://phonemequant.com/insurance.html" />
+  <meta property="og:url" content="https://insure.phonemequant.com/" />
   <meta property="og:image" content="https://phonemequant.com/assets/phonemequant-mark-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Insurance Cover Estimator and Enquiry | Phoneme Quant" />
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <script src="assets/calc-insurance.js" defer></script>
+  <script src="assets/calc-insurance.js?v=3" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,9 +70,6 @@
     .tabs button[aria-selected="true"] { color: var(--pq-navy); border-bottom-color: var(--pq-orange); }
     .tabs button:focus-visible { outline: 3px solid rgba(255,107,39,0.5); }
     .calc-wrap[hidden] { display: none; }
-    .member-row { display: grid; grid-template-columns: 20px 1fr 90px; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .member-row input[type="checkbox"] { width: 20px; height: 20px; min-height: auto; padding: 0; }
-    .member-row label { margin: 0; }
     .calc-panel, .calc-result { min-width: 0; }
     .calc-result .btn { margin-top: 24px; }
     #enquiry { scroll-margin-top: 90px; }
@@ -84,6 +81,23 @@
     .calc-result .result-row strong { text-align: right; overflow-wrap: anywhere; font-size: 1.05rem; }
     @media (max-width: 600px) { .reminder-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .calc-panel, .calc-result { padding: 22px; } .result-hero strong { font-size: 1.9rem; } }
+    .full-panel { grid-column: 1 / -1; min-width: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chips button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--pq-border); border-radius: 999px; background: #fff; color: var(--pq-navy); font: inherit; font-weight: 600; cursor: pointer; }
+    .chips button[aria-pressed="true"] { border-color: var(--pq-orange); background: var(--pq-orange-light); }
+    .chips button:focus-visible { outline: 3px solid rgba(255,107,39,0.5); }
+    .add-member { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .add-member select { width: auto; }
+    .age-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .health-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+    .group-label { margin: 14px 0 8px; font-weight: 600; }
+    .suggest { padding: 20px; border-radius: 12px; background: var(--pq-navy); color: #fff; }
+    .suggest span, .suggest strong, .suggest small { display: block; color: #fff; }
+    .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .addon { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 16px; border: 1px solid var(--pq-border); border-radius: 12px; cursor: pointer; }
+    .addon input { width: 20px; height: 20px; min-height: auto; padding: 0; flex: none; }
+    .addon small { display: block; font-weight: 400; color: var(--pq-text-muted); }
+    .addon:has(input:checked) { border-color: var(--pq-orange); background: var(--pq-orange-light); }
     .ins-intro { padding: 16px 0 0; }
     .ins-intro .breadcrumb { margin-bottom: 8px; }
     .ins-intro h1 { font-size: 1.7rem; margin-bottom: 6px; }
@@ -97,48 +111,48 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-row">
-      <a class="brand" href="index.html" aria-label="Phoneme Quant home">
+      <a class="brand" href="https://phonemequant.com/index.html" aria-label="Phoneme Quant home">
         <img src="assets/phonemequant-mark-64.png" alt="Phoneme Quant logo" width="40" height="40" />
         <span class="brand-text">PHONEME <span>QUANT</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#services">Services</a>
-        <a href="index.html#how-it-works">How It Works</a>
+        <a href="https://phonemequant.com/index.html#services">Services</a>
+        <a href="https://phonemequant.com/index.html#how-it-works">How It Works</a>
         <div class="nav-dropdown">
           <a href="#" onclick="return false;" aria-haspopup="true">Tools &amp; Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
           <div class="nav-dropdown-panel">
-              <a href="sip-calculator.html"><strong>SIP Calculator</strong><small>Estimate mutual fund SIP returns</small></a>
-              <a href="emi-calculator.html"><strong>Loan EMI Calculator</strong><small>Personal, home & car loan EMI</small></a>
-              <a href="income-tax-calculator.html"><strong>Income Tax Calculator</strong><small>Old vs New regime, FY 2025-26</small></a>
-              <a href="equity-account-opening.html"><strong>How Equity Account Opening Works</strong><small>Step-by-step via Kotak Neo</small></a>
-              <a href="insurance-guide.html"><strong>Term vs Health Insurance Guide</strong><small>Plain-language starter guide</small></a>
+              <a href="https://phonemequant.com/sip-calculator.html"><strong>SIP Calculator</strong><small>Estimate mutual fund SIP returns</small></a>
+              <a href="https://phonemequant.com/emi-calculator.html"><strong>Loan EMI Calculator</strong><small>Personal, home & car loan EMI</small></a>
+              <a href="https://phonemequant.com/income-tax-calculator.html"><strong>Income Tax Calculator</strong><small>Old vs New regime, FY 2025-26</small></a>
+              <a href="https://phonemequant.com/equity-account-opening.html"><strong>How Equity Account Opening Works</strong><small>Step-by-step via Kotak Neo</small></a>
+              <a href="https://phonemequant.com/insurance-guide.html"><strong>Term vs Health Insurance Guide</strong><small>Plain-language starter guide</small></a>
           </div>
         </div>
-        <a href="index.html#disclosures">Disclosures</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="https://phonemequant.com/index.html#disclosures">Disclosures</a>
+        <a href="https://phonemequant.com/index.html#contact">Contact</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-outline" href="index.html#contact">Contact Team</a>
-        <a class="btn btn-primary" href="index.html#contact">Get Started</a>
+        <a class="btn btn-outline" href="https://phonemequant.com/index.html#contact">Contact Team</a>
+        <a class="btn btn-primary" href="https://phonemequant.com/index.html#contact">Get Started</a>
         <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
     </div>
     <div class="container mobile-panel">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#how-it-works">How It Works</a>
-      <a href="sip-calculator.html">SIP Calculator</a>
-      <a href="emi-calculator.html">Loan EMI Calculator</a>
-      <a href="income-tax-calculator.html">Income Tax Calculator</a>
-      <a href="equity-account-opening.html">How Equity Account Opening Works</a>
-      <a href="insurance-guide.html">Term vs Health Insurance Guide</a>
-      <a href="index.html#disclosures">Disclosures</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="https://phonemequant.com/index.html#services">Services</a>
+      <a href="https://phonemequant.com/index.html#how-it-works">How It Works</a>
+      <a href="https://phonemequant.com/sip-calculator.html">SIP Calculator</a>
+      <a href="https://phonemequant.com/emi-calculator.html">Loan EMI Calculator</a>
+      <a href="https://phonemequant.com/income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="https://phonemequant.com/equity-account-opening.html">How Equity Account Opening Works</a>
+      <a href="https://phonemequant.com/insurance-guide.html">Term vs Health Insurance Guide</a>
+      <a href="https://phonemequant.com/index.html#disclosures">Disclosures</a>
+      <a href="https://phonemequant.com/index.html#contact">Contact</a>
     </div>
   </header>
   <main id="main">
   <section class="ins-intro">
     <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a> / Insurance</p>
+      <p class="breadcrumb"><a href="https://phonemequant.com/index.html">Home</a> / Insurance</p>
       <h1>Insurance: check your details, estimate your cover</h1>
       <p class="lede">Plain calculators for health and term cover, and a vehicle check for motor enquiries. Not a quote or a recommendation.</p>
     </div>
@@ -205,36 +219,36 @@
         </div>
       </div>
       <div class="calc-wrap" id="panel-health" role="tabpanel" aria-labelledby="tab-health" hidden>
-        <div class="calc-panel">
-          <h3>Your health cover details</h3>
-          <div class="form-grid">
-            <fieldset style="border:0;padding:0;margin:0;min-width:0;">
-              <legend style="font-weight:600;margin-bottom:8px;">Family members (added to your enquiry, not used in the estimate)</legend>
-              <div class="member-row" data-member>
-                <input type="checkbox" id="m-self" value="Self" checked />
-                <label for="m-self">Self</label>
-                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Self age" />
-              </div>
-              <div class="member-row" data-member>
-                <input type="checkbox" id="m-spouse" value="Spouse" />
-                <label for="m-spouse">Spouse</label>
-                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Spouse age" />
-              </div>
-              <div class="member-row" data-member>
-                <input type="checkbox" id="m-child" value="Child" />
-                <label for="m-child">Child</label>
-                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Child age" />
-              </div>
-              <div class="member-row" data-member>
-                <input type="checkbox" id="m-parent" value="Parent" />
-                <label for="m-parent">Parent</label>
-                <input type="number" min="0" max="100" inputmode="numeric" placeholder="Age" aria-label="Parent age" />
-              </div>
-            </fieldset>
+        <div class="calc-panel full-panel">
+          <h3>Who is the policy for?</h3>
+          <div id="h-members" class="chips" role="group" aria-label="Family members"></div>
+          <div class="add-member">
+            <select id="h-extra" aria-label="Add another family member">
+              <option>Son</option><option>Daughter</option><option>Father-in-law</option><option>Mother-in-law</option><option>Brother</option><option>Sister</option>
+            </select>
+            <button type="button" id="h-add" class="btn btn-outline">+ Add member</button>
+          </div>
+          <div id="h-ages" class="age-grid"></div>
+          <div class="health-cols">
             <div>
-              <label for="h-pincode">City pincode (optional)</label>
-              <input type="text" id="h-pincode" maxlength="6" inputmode="numeric" />
+              <label for="h-pincode">Residential pincode (optional)</label>
+              <input type="text" id="h-pincode" maxlength="6" inputmode="numeric" autocomplete="postal-code" />
+              <p class="group-label">Pre-existing conditions (optional)</p>
+              <div id="h-conditions" class="chips" role="group" aria-label="Pre-existing conditions"></div>
+              <p class="field-hint">Used only to write your enquiry. Nothing here is saved or sent until you send it.</p>
             </div>
+            <div class="result-hero suggest"><span>Suggested minimum cover</span><strong id="h-suggest" aria-live="polite"></strong><small>A rule of thumb from family size, ages and pincode. Not a recommendation of any product.</small></div>
+          </div>
+        </div>
+        <div class="calc-panel full-panel">
+          <h3>Cover amount and optional add-ons</h3>
+          <div id="h-si" class="chips" role="group" aria-label="Sum insured"></div>
+          <p class="field-hint">An add-on keeps the same sum insured. Availability, price and terms differ by insurer and policy.</p>
+          <div id="h-addons" class="addon-grid"></div>
+        </div>
+        <div class="calc-panel">
+          <h3>Estimate your cover gap</h3>
+          <div class="form-grid">
             <div>
               <label for="h-bill">Hospital bill you want to cover today: <strong id="h-bill-val"></strong></label>
               <input type="range" id="h-bill" min="100000" max="5000000" step="100000" value="1000000" />
@@ -385,11 +399,11 @@
         <div>
           <h4>Tools &amp; Guides</h4>
           <ul>
-            <li><a href="sip-calculator.html">SIP Calculator</a></li>
-            <li><a href="emi-calculator.html">Loan EMI Calculator</a></li>
-            <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
-            <li><a href="equity-account-opening.html">How Equity Account Opening Works</a></li>
-            <li><a href="insurance-guide.html">Term vs Health Insurance Guide</a></li>
+            <li><a href="https://phonemequant.com/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="https://phonemequant.com/emi-calculator.html">Loan EMI Calculator</a></li>
+            <li><a href="https://phonemequant.com/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="https://phonemequant.com/equity-account-opening.html">How Equity Account Opening Works</a></li>
+            <li><a href="https://phonemequant.com/insurance-guide.html">Term vs Health Insurance Guide</a></li>
           </ul>
         </div>
         <div>
@@ -398,7 +412,7 @@
             <li>Unit No - 614, Tower B, Advant IT Park, Sector 142, Noida, Uttar Pradesh 201305</li>
             <li><a href="tel:+918527095766">+91 85270 95766</a></li>
             <li><a href="mailto:phonemequant@gmail.com">phonemequant@gmail.com</a></li>
-            <li><a href="index.html#disclosures">Regulatory disclosures</a></li>
+            <li><a href="https://phonemequant.com/index.html#disclosures">Regulatory disclosures</a></li>
           </ul>
         </div>
       </div>
