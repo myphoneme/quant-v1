@@ -5,11 +5,15 @@
   var REMINDER_API = "https://api.phoneme.in/insure/v1/reminders";
   var CONFIG_API = "https://api.phoneme.in/insure/v1/config";
 
-  // On http, move to https as soon as the certificate is trusted (the request fails until then).
+  // On http, move to https only once https really serves this site. A trusted or accepted
+  // certificate is not enough: without our own certificate the host shows a placeholder,
+  // where this image does not exist.
   if (location.protocol === "http:" && location.hostname === "insure.phonemequant.com") {
-    fetch("https://" + location.host + "/robots.txt", { mode: "no-cors", cache: "no-store" })
-      .then(function () { location.replace("https://" + location.host + location.pathname + location.search + location.hash); })
-      .catch(function () {});
+    var probe = new Image();
+    probe.onload = function () {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    };
+    probe.src = "https://" + location.host + "/assets/phonemequant-mark-64.png?probe=" + Date.now();
   }
 
   function $(id) { return document.getElementById(id); }
