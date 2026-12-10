@@ -1,9 +1,15 @@
 // Phoneme Quant: insurance page (tabs, vehicle lookup, cover estimates).
 (function () {
   "use strict";
-  var VEHICLE_API = "https://api.phoneme.in/insure/v1/vehicle/lookup";
-  var REMINDER_API = "https://api.phoneme.in/insure/v1/reminders";
-  var CONFIG_API = "https://api.phoneme.in/insure/v1/config";
+  // The API origin can be overridden by setting window.PQ_API_BASE before this
+  // file loads. Leave it unset in production (absolute origin, CORS allowed for
+  // the two production domains); set it to "" when the site is served behind a
+  // same-origin proxy that forwards /insure/* to the API.
+  var API_BASE = (typeof window !== "undefined" && typeof window.PQ_API_BASE === "string")
+    ? window.PQ_API_BASE : "https://api.phoneme.in";
+  var VEHICLE_API = API_BASE + "/insure/v1/vehicle/lookup";
+  var REMINDER_API = API_BASE + "/insure/v1/reminders";
+  var CONFIG_API = API_BASE + "/insure/v1/config";
 
   // On http, move to https only once https really serves this site. A trusted or accepted
   // certificate is not enough: without our own certificate the host shows a placeholder,
