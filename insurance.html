@@ -36,32 +36,34 @@ const services=[
 {key:'loan',icon:'case',name:'Loan Referral Assistance',desc:'Application referral and documentation coordination through Andromeda Sales and Distribution Private Limited. The lender independently decides eligibility, pricing, sanction and disbursal.',cta:'Explore loan assistance'}];
 const paths={chart:'<path d="M3 18l7-7 5 5 8-10M16 6h7v7"/>',wallet:'<rect x="3" y="5" width="21" height="16" rx="3"/><path d="M24 11h-7v5h7M3 8h18"/>',shield:'<path d="M14 2l10 4v8c0 6-10 12-10 12S4 20 4 14V6zM9 13l4 4 6-7"/>',case:'<rect x="3" y="8" width="22" height="16" rx="3"/><path d="M10 8V4h8v4M3 14h22M12 14v3h4v-3"/>',life:'<path d="M14 24S2 17 2 9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 15-12 15z"/>'};
 const ico=n=>`<span class="serviceicon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[n]}</svg></span>`;
-function home(){app.innerHTML=`<div class="hero"><div class="wrap"><div><div class="eyebrow">Insurance · Investments · Loans</div><h1>Financial solutions for<br><span class="orange">every stage of life.</span></h1><p>Explore insurance distribution, equity broking support, mutual fund distribution and loan referral assistance, all with Phoneme Quant.</p><a class="btn" href="#products">Explore Insurance →</a> <a class="btn outline" href="tel:+918527095766">Contact our team</a></div><img src="${hero}" alt="Family, car and scooter with protective shield"></div></div><section class="section-tight" id="motor-premium">
-  <div class="container">
-    <span class="eyebrow">Motor insurance</span>
-    <h2 style="font-size:1.6rem;margin:8px 0 6px;">Check your exact third-party premium</h2>
-    <p class="lede" style="margin-bottom:20px;">The third-party premium is fixed by the IRDAI tariff, so it is identical at every insurer. Unlike an estimate, this is the actual premium payable for third-party cover.</p>
-    <div class="calc-wrap">
-      <div class="calc-panel">
-        <h3>Your vehicle</h3>
-        <p class="small">Enter your registration number and we will fill in the engine capacity and registration date for you. If the lookup is unavailable, choose them manually below.</p>
-        <div class="form-grid">
+function home(){app.innerHTML=`<div class="hero"><div class="wrap"><div><div class="eyebrow">Insurance · Investments · Loans</div><h1>Financial solutions for<br><span class="orange">every stage of life.</span></h1><p>Explore insurance distribution, equity broking support, mutual fund distribution and loan referral assistance, all with Phoneme Quant.</p><a class="btn" href="#products">Explore Insurance →</a> <a class="btn outline" href="tel:+918527095766">Contact our team</a></div><img src="${hero}" alt="Family, car and scooter with protective shield"></div></div><section class="productfront" id="motor-premium">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Motor insurance</span>
+      <h2 style="margin:8px 0 4px;">Check your exact third-party premium</h2>
+      <p class="small" style="margin:0 0 18px;">The third-party premium is fixed by the IRDAI tariff, so it is identical at every insurer. Unlike an estimate, this is the actual premium payable for third-party cover.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3 style="margin-top:0;">Your vehicle</h3>
+        <p class="small" style="margin:0 0 14px;">Enter your registration number and we will fill in the engine capacity and registration date. If the lookup is unavailable, choose them manually below.</p>
+        <div class="formgrid">
           <div>
             <label for="tp-reg">Registration number</label>
             <input type="text" id="tp-reg" placeholder="KA01AB1234" autocomplete="off" />
           </div>
           <div>
-            <label>&nbsp;</label>
-            <button type="button" class="btn btn-primary" id="tp-fetch">Fetch vehicle details</button>
+            <label for="tp-fetch">&nbsp;</label>
+            <button type="button" class="btn" id="tp-fetch">Fetch vehicle details</button>
           </div>
         </div>
-        <div id="tp-captcha" style="margin:10px 0;"></div>
-        <label class="check" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;">
+        <div id="tp-captcha" style="margin:12px 0;"></div>
+        <label class="consent" style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;font-weight:400;">
           <input type="checkbox" id="tp-consent" style="margin-top:3px;" />
           <span class="small">I agree to my registration number being checked with the vehicle-data provider to prefill these details.</span>
         </label>
-        <p class="field-hint" id="tp-status"></p>
-        <div class="form-grid">
+        <p class="small" id="tp-status" style="margin:0 0 14px;"></p>
+        <div class="formgrid">
           <div>
             <label for="tp-type">Vehicle type</label>
             <select id="tp-type">
@@ -91,18 +93,17 @@ function home(){app.innerHTML=`<div class="hero"><div class="wrap"><div><div cla
           </div>
         </div>
       </div>
-      <div class="calc-result">
-        <div class="result-hero">
-          <span>Third-party premium</span>
-          <strong id="tp-premium">-</strong>
-        </div>
-        <div class="result-row"><span>Engine band</span><strong id="tp-band">-</strong></div>
-        <div class="result-row"><span>GST at 18%</span><strong id="tp-gst">-</strong></div>
-        <div class="result-row"><span>Total payable</span><strong id="tp-total">-</strong></div>
-        <div class="result-row"><span>Estimated IDV</span><strong id="tp-idv">Add the ex-showroom price</strong></div>
-        <p class="field-hint" id="tp-note">Fixed by the IRDAI tariff and identical at every insurer.</p>
-        <p class="field-hint">Own-damage cover is priced by the insurer on your IDV and is not included above.</p>
-        <a class="btn btn-primary btn-block" style="margin-top:16px;" href="https://wa.me/918527095766?text=Hello%20Phoneme%20Quant%2C%20I%20would%20like%20a%20comprehensive%20motor%20quote." target="_blank" rel="noopener">Get a comprehensive quote</a>
+      <div class="card result">
+        <span class="eyebrow">Exact IRDAI tariff</span>
+        <h3 style="margin:6px 0 0;">Third-party premium</h3>
+        <h2 class="price" id="tp-premium">-</h2>
+        <div class="summaryline"><span>Engine band</span><b id="tp-band">-</b></div>
+        <div class="summaryline"><span>GST at 18%</span><b id="tp-gst">-</b></div>
+        <div class="summaryline"><span>Total payable</span><b id="tp-total">-</b></div>
+        <div class="summaryline"><span>Estimated IDV</span><b id="tp-idv">Add the ex-showroom price</b></div>
+        <p class="small" id="tp-note" style="margin:14px 0 6px;">Fixed by the IRDAI tariff and identical at every insurer.</p>
+        <p class="small" style="margin:0 0 14px;">Own-damage cover is priced by the insurer on your IDV and is not included above.</p>
+        <a class="btn" style="width:100%;margin-top:6px;" href="https://wa.me/918527095766?text=Hello%20Phoneme%20Quant%2C%20I%20would%20like%20a%20comprehensive%20motor%20quote." target="_blank" rel="noopener">Get a comprehensive quote</a>
       </div>
     </div>
   </div>
