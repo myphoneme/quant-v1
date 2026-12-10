@@ -44,6 +44,23 @@ function home(){app.innerHTML=`<div class="hero"><div class="wrap"><div><div cla
     <div class="calc-wrap">
       <div class="calc-panel">
         <h3>Your vehicle</h3>
+        <p class="small">Enter your registration number and we will fill in the engine capacity and registration date for you. If the lookup is unavailable, choose them manually below.</p>
+        <div class="form-grid">
+          <div>
+            <label for="tp-reg">Registration number</label>
+            <input type="text" id="tp-reg" placeholder="KA01AB1234" autocomplete="off" />
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-primary" id="tp-fetch">Fetch vehicle details</button>
+          </div>
+        </div>
+        <div id="tp-captcha" style="margin:10px 0;"></div>
+        <label class="check" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;">
+          <input type="checkbox" id="tp-consent" style="margin-top:3px;" />
+          <span class="small">I agree to my registration number being checked with the vehicle-data provider to prefill these details.</span>
+        </label>
+        <p class="field-hint" id="tp-status"></p>
         <div class="form-grid">
           <div>
             <label for="tp-type">Vehicle type</label>
