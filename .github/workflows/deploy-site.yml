@@ -1,0 +1,80 @@
+name: deploy-site
+
+# Deploys the static site to cPanel shared hosting over FTPS.
+#
+# The document root is /public_html/phonemequant.com/ on cpanel.myphoneme.com.
+# That single folder serves both phonemequant.com and insure.phonemequant.com
+# (the .htaccess maps the insure host's root to insurance.html).
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER     cpanel.myphoneme.com
+#   FTP_USERNAME   the cPanel/FTP account
+#   FTP_PASSWORD   its password
+#
+# The workflow only ever touches the document root. The Flask service under
+# insure/ keeps its own deploy (deploy-insure-production) and is excluded here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "assets/**"
+      - "robots.txt"
+      - "sitemap.xml"
+      - ".github/workflows/deploy-site.yml"
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy static site over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # The host's certificate does not match cpanel.myphoneme.com, so encrypt
+          # without pinning the certificate name. The session is still TLS.
+          security: loose
+          local-dir: ./
+          server-dir: /public_html/phonemequant.com/
+          # Never wipe the document root: only files this action previously
+          # uploaded are ever removed.
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git/**
+            **/.github/**
+            **/.DS_Store
+            **/*.zip
+            insure/**
+            deploy/**
+            frontend/**
+            backend/**
+            .gitignore
+            README.md
+
+      - name: Verify the deployed page
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            body=$(curl -fsS --max-time 20 https://insure.phonemequant.com/ || true)
+            if printf '%s' "$body" | grep -q 'id="motor-premium"'; then
+              echo "motor premium calculator is live"
+              exit 0
+            fi
+            echo "not visible yet (attempt $attempt); waiting"
+            sleep 10
+          done
+          echo "deployed, but the motor calculator marker was not found"
+          exit 1
