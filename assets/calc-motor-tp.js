@@ -15,8 +15,12 @@
   "use strict";
 
   var GST_RATE = 0.18;
-  var CONFIG_API = "https://api.phoneme.in/insure/v1/config";
-  var VEHICLE_API = "https://api.phoneme.in/insure/v1/vehicle/lookup";
+  // Override with window.PQ_API_BASE before load: unset = absolute API origin
+  // (production), "" = same-origin paths when served behind a proxy.
+  var API_BASE = (typeof window !== "undefined" && typeof window.PQ_API_BASE === "string")
+    ? window.PQ_API_BASE : "https://api.phoneme.in";
+  var CONFIG_API = API_BASE + "/insure/v1/config";
+  var VEHICLE_API = API_BASE + "/insure/v1/vehicle/lookup";
 
   var TARIFF = {
     car: {
