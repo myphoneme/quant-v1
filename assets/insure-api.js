@@ -83,7 +83,7 @@
 
   // Save an enquiry and tell the visitor how it went.
   // Resolves true when the API stored it, false otherwise (never rejects).
-  function lead(slug, name, mobile, details, regNo) {
+  function lead(slug, name, mobile, details, regNo, email) {
     var lines = [];
     Object.keys(details || {}).forEach(function (key) {
       var value = details[key];
@@ -100,6 +100,8 @@
       consent: true,
       website: ""
     };
+    var mail = String(email || "").trim().slice(0, 120);
+    if (mail) body.email = mail;
     var reg = String(regNo || "").toUpperCase().replace(/[\s-]/g, "");
     if (reg) body.reg_no = reg;
     return post("/leads", body)

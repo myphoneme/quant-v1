@@ -103,6 +103,71 @@ function pqDmy(iso){
   const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||""));
   return m ? (m[3]+"/"+m[2]+"/"+m[1]) : "";
 }
+/* Enquiry popup on every product card: name, mobile and email, so the team can
+   call or write back. The enquiry is stored by the API and emailed to staff. */
+function pqEnquiry(slug, href){
+  var existing=document.getElementById('pq-enq');
+  if(existing) existing.remove();
+  var wrap=document.createElement('div');
+  wrap.id='pq-enq';
+  wrap.style.cssText='position:fixed;inset:0;background:#0b1220b3;display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+  wrap.innerHTML=''
+    +'<div class="card" style="max-width:440px;width:100%;margin:0;">'
+    +'<span class="eyebrow">Get a call back</span>'
+    +'<h3 style="margin:8px 0 6px;">Tell us how to reach you</h3>'
+    +'<p class="small" style="margin:0 0 14px;">Our team will call or write back with the details for this product.</p>'
+    +'<div class="formgrid">'
+    +'<label>Name<input id="pq-enq-name" autocomplete="name" maxlength="100"></label>'
+    +'<label>Mobile<input id="pq-enq-mobile" type="tel" inputmode="numeric" maxlength="15" placeholder="10 digits"></label>'
+    +'</div>'
+    +'<label style="margin-top:12px;display:block;">Email<input id="pq-enq-email" type="email" autocomplete="email" maxlength="120"></label>'
+    +'<label class="consent" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-weight:400;">'
+    +'<input type="checkbox" id="pq-enq-consent" style="margin-top:3px;"><span class="small">I agree to be contacted about this enquiry.</span></label>'
+    +'<p class="small" id="pq-enq-status" style="margin:6px 0 12px;color:#b42318;"></p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;">'
+    +'<button type="button" class="btn" id="pq-enq-send" style="flex:1;">Send enquiry</button>'
+    +'<button type="button" class="btn outline" id="pq-enq-close">Close</button>'
+    +'</div></div>';
+  document.body.appendChild(wrap);
+  function close(){ wrap.remove(); }
+  document.getElementById('pq-enq-close').onclick=close;
+  wrap.addEventListener('click',function(e){ if(e.target===wrap) close(); });
+  document.getElementById('pq-enq-send').onclick=function(){
+    var name=(document.getElementById('pq-enq-name').value||'').trim();
+    var mobile=(document.getElementById('pq-enq-mobile').value||'').replace(/[^0-9]/g,'');
+    var email=(document.getElementById('pq-enq-email').value||'').trim();
+    var ok=(document.getElementById('pq-enq-consent').checked);
+    var status=document.getElementById('pq-enq-status');
+    if(name.length<2){ status.textContent='Please enter your name.'; return; }
+    if(!(mobile.length===10||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))){ status.textContent='Enter a 10-digit mobile number or an email address.'; return; }
+    if(!ok){ status.textContent='Please tick the consent box.'; return; }
+    if(!window.PQAPI){ status.textContent='Enquiries are unavailable right now. Please call 8527095766.'; return; }
+    status.style.color='#0a7a3d'; status.textContent='Sending…';
+    var btn=document.getElementById('pq-enq-send'); btn.disabled=true;
+    PQAPI.lead(slug, name, mobile, {email:email}, '', email).then(function(){
+      status.textContent='Thank you - we have your details and will be in touch.';
+      btn.textContent='Sent';
+      setTimeout(function(){ close(); if(href) location.href=href; }, 900);
+    }).catch(function(){
+      status.style.color='#b42318'; status.textContent='Could not send just now. Please try again or call 8527095766.';
+      btn.disabled=false;
+    });
+  };
+}
+function pqWireProductCards(){
+  Array.prototype.forEach.call(document.querySelectorAll('#products a.product'), function(card){
+    if(card.dataset.pqWired) return;
+    card.dataset.pqWired='1';
+    card.addEventListener('click', function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;
+      e.preventDefault();
+      var href=card.getAttribute('href')||'';
+      var slug=(href.split('product=')[1]||'').split('&')[0]||'other';
+      pqEnquiry(slug, href);
+    });
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',pqWireProductCards);}else{pqWireProductCards();}
 var pqLiveBusy=false;
 function pqLiveQuotes(){
   const res=document.getElementById('results');
