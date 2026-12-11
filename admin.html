@@ -135,7 +135,18 @@
     $("summary").textContent = rows.length + " enquir" + (rows.length === 1 ? "y" : "ies") + " shown";
     rows.forEach(function (r) {
       var tr = document.createElement("tr");
-      var wa = r.mobile ? "https://wa.me/91" + String(r.mobile).replace(/\D/g, "").slice(-10) : "";
+      var wa = "";
+      if (r.mobile) {
+        var digits = String(r.mobile).replace(/\D/g, "").slice(-10);
+        var text = "New enquiry - Phoneme Quant\n"
+          + "Name: " + (r.name || "") + "\n"
+          + "Contact: " + (r.mobile || "") + "\n"
+          + "Email: " + (r.email || "-") + "\n"
+          + "Product: " + (r.product || "") + "\n"
+          + (r.reg_no ? "Vehicle: " + r.reg_no + "\n" : "")
+          + "When: " + when(r.created_at);
+        wa = "https://wa.me/91" + digits + "?text=" + encodeURIComponent(text);
+      }
       tr.innerHTML =
         "<td>" + esc(when(r.created_at)) + "</td>" +
         "<td><b>" + esc(r.name) + "</b><br><span class='muted'>" + esc(r.reg_no || "") +
