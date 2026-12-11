@@ -167,6 +167,19 @@ function pqWireProductCards(){
     });
   });
 }
+/* Campaign attribution: an Instagram or WhatsApp link can carry ?cid=<campaign id>
+   and ?src=<channel> (or the utm_ equivalents), and the enquiry inherits them. */
+function pqReadCampaign(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var cid=q.get('cid')||q.get('utm_campaign')||'';
+    var src=q.get('src')||q.get('utm_source')||'';
+    if(window.PQAPI&&window.PQAPI.setTracking){
+      window.PQAPI.setTracking({channel:src, campaign_id:/^\d+$/.test(cid)?Number(cid):null});
+    }
+  }catch(e){}
+}
+pqReadCampaign();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',pqWireProductCards);}else{pqWireProductCards();}
 var pqLiveBusy=false;
 function pqLiveQuotes(){

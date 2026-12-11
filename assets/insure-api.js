@@ -83,6 +83,13 @@
 
   // Save an enquiry and tell the visitor how it went.
   // Resolves true when the API stored it, false otherwise (never rejects).
+  var tracking = { channel: "", campaign_id: null };
+  function setTracking(t) {
+    if (!t) return;
+    if (t.channel) tracking.channel = String(t.channel).slice(0, 20).toLowerCase();
+    var id = Number(t.campaign_id);
+    if (id > 0) tracking.campaign_id = id;
+  }
   function lead(slug, name, mobile, details, regNo, email) {
     var lines = [];
     Object.keys(details || {}).forEach(function (key) {
@@ -102,6 +109,9 @@
     };
     var mail = String(email || "").trim().slice(0, 120);
     if (mail) body.email = mail;
+    // attribute the enquiry to the campaign that brought the visitor here
+    if (tracking.channel) body.channel = tracking.channel;
+    if (tracking.campaign_id) body.campaign_id = tracking.campaign_id;
     var reg = String(regNo || "").toUpperCase().replace(/[\s-]/g, "");
     if (reg) body.reg_no = reg;
     return post("/leads", body)
@@ -162,5 +172,5 @@
   document.head.appendChild(style);
 
   captchaReady();
-  window.PQAPI = { lead: lead, vehicle: vehicle, toast: toast };
+  window.PQAPI = { lead: lead, vehicle: vehicle, toast: toast, setTracking: setTracking };
 })();
