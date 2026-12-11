@@ -83,6 +83,11 @@ function tpLine(slug){
 /* Live motor quotes from NJ's Quote Generation Utility, via our own API.
    Silent unless the backend has the NJ session configured, so the page behaves
    exactly as before until then. */
+/* RC dates arrive as yyyy-mm-dd; NJ's quote form wants dd/mm/yyyy. */
+function pqDmy(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||""));
+  return m ? (m[3]+"/"+m[2]+"/"+m[1]) : "";
+}
 var pqLiveBusy=false;
 function pqLiveQuotes(){
   const res=document.getElementById('results');
@@ -92,12 +97,17 @@ function pqLiveQuotes(){
   if(pqLiveBusy||document.getElementById('pq-live-quotes'))return;
   const v=window.__pqValues||{};
   if(!v.reg||!v.mobile)return;
+  const rc=(window.__pqVehicle||{});
+  const regDate=pqDmy(rc.regDate);
   const payload={
     reg_no:v.reg, proposer:v.name||'Phoneme Quant customer', mobile:v.mobile,
     email:v.email||'no-reply@phonemequant.com', make:v.make||'',
     year:Number(v.year)||undefined, fuel:v.fuel||'Petrol',
     cover:v.policy||'Comprehensive'
   };
+  /* an existing vehicle is rated on its registration date, which the RC record
+     carries; a year alone is only a fallback */
+  if(regDate) payload.reg_date=regDate;
   pqLiveBusy=true;
   fetch('https://api.phoneme.in/insure/v1/motor/quotes',{
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
