@@ -58,6 +58,7 @@ jobs:
             **/.DS_Store
             **/*.zip
             insure/**
+            mf-site/**
             deploy/**
             frontend/**
             backend/**

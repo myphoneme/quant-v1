@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goal Planner — Target, Retirement &amp; Sample Portfolio | Phoneme Quant</title>
+  <meta name="description" content="An interactive goal planner: set a wealth, retirement or AUM target, use the NJ Wealth risk appetite and see an illustrative SIP, lumpsum and sample mutual fund mix. Educational only — not investment advice." />
+  <link rel="canonical" href="https://mf.phonemequant.com/goal-planner.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Phoneme Quant" />
+  <meta property="og:title" content="Goal Planner — Target, Retirement &amp; Sample Portfolio | Phoneme Quant" />
+  <meta property="og:description" content="Set a target, use the NJ Wealth risk appetite and see the SIP or lumpsum it may take. An educational planning tool from Phoneme Quant." />
+  <meta property="og:url" content="https://mf.phonemequant.com/goal-planner.html" />
+  <meta property="og:image" content="https://mf.phonemequant.com/assets/phonemequant-mark-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Goal Planner — Target, Retirement &amp; Sample Portfolio | Phoneme Quant" />
+  <meta name="twitter:description" content="Plan a target, use the NJ Wealth risk appetite and see an illustrative sample portfolio. Educational only — not investment advice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/goal-planner.css" />
+  <script src="assets/goal-planner.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Phoneme Quant Goal Planner",
+      "url": "https://mf.phonemequant.com/goal-planner.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "description": "An educational goal-planning tool for target corpus, retirement and SIP/lumpsum illustrations, using an NJ Wealth risk-appetite category and an illustrative sample portfolio.",
+      "provider": { "@type": "Organization", "name": "Phoneme Quant Private Limited", "url": "https://phonemequant.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://phonemequant.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Goal Planner", "item": "https://mf.phonemequant.com/goal-planner.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Goal Planner investment advice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is an educational planning tool, not investment advice, a recommendation or a SEBI-compliant risk assessment. The numbers and sample portfolio are illustrations based on the assumptions you enter. Please review any plan with a SEBI-registered investment adviser before acting." }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the sample schemes chosen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They are illustrative examples picked from broad categories in the NJ Wealth mutual fund catalogue. They are not ranked or recommended. You can change each sample scheme from the same category, but suitability and final selection require a fuller assessment." }
+        },
+        {
+          "@type": "Question",
+          "name": "What return does the planner assume?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You choose the return assumption. It is not a forecast or a guarantee. The planner compounds that assumption and applies the step-up you enter; actual returns will vary and mutual fund investments are subject to market risks." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it account for my existing corpus and SIP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Existing corpus is grown at the assumed return and your current monthly SIP is projected with the step-up you enter. The gap is then shown alongside the additional SIP or lumpsum needed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the risk profile come from?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It comes from the risk-appetite category recorded by NJ Wealth's standard questionnaire in NJ E-Wealth or NJ Client Desk. The tool uses NJ's four categories — Conservative, Moderate, Aggressive and Very Aggressive — and does not reproduce NJ's proprietary question bank. The sample mix is illustrative." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data sent to Phoneme Quant?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The calculations run in your browser. The values you enter are not sent to Phoneme Quant. If you choose to contact us on WhatsApp, the message you send is under your control." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="https://phonemequant.com/" aria-label="Phoneme Quant home">
+        <img src="assets/phonemequant-mark-64.png" alt="Phoneme Quant logo" width="40" height="40" />
+        <span class="brand-text">PHONEME <span>QUANT</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Mutual Funds</a>
+        <a href="goal-planner.html">Goal Planner</a>
+        <a href="https://phonemequant.com/#services">Services</a>
+        <a href="https://phonemequant.com/#how-it-works">How It Works</a>
+        <div class="nav-dropdown">
+          <a href="#" onclick="return false;" aria-haspopup="true">Tools &amp; Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="nav-dropdown-panel">
+              <a href="goal-planner.html"><strong>Goal Planner</strong><small>Targets, retirement &amp; sample portfolio</small></a>
+              <a href="risk-profile.html"><strong>NJ Risk Profile</strong><small>Use the risk appetite NJ records</small></a>
+              <a href="https://phonemequant.com/sip-calculator.html"><strong>SIP Calculator</strong><small>Estimate mutual fund SIP returns</small></a>
+              <a href="https://phonemequant.com/emi-calculator.html"><strong>Loan EMI Calculator</strong><small>Personal, home &amp; car loan EMI</small></a>
+              <a href="https://phonemequant.com/income-tax-calculator.html"><strong>Income Tax Calculator</strong><small>Old vs New regime, FY 2025-26</small></a>
+              <a href="https://phonemequant.com/equity-account-opening.html"><strong>How Equity Account Opening Works</strong><small>Step-by-step via Kotak Neo</small></a>
+              <a href="https://phonemequant.com/insurance-guide.html"><strong>Term vs Health Insurance Guide</strong><small>Plain-language starter guide</small></a>
+          </div>
+        </div>
+        <a href="https://phonemequant.com/#disclosures">Disclosures</a>
+        <a href="https://phonemequant.com/#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="https://phonemequant.com/#contact">Contact Team</a>
+        <a class="btn btn-primary" href="https://phonemequant.com/#contact">Get Started</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+    <div class="container mobile-panel">
+      <a href="./">Mutual Funds</a>
+      <a href="goal-planner.html">Goal Planner</a>
+      <a href="risk-profile.html">NJ Risk Profile</a>
+      <a class="mobile-cta" href="https://p.njw.bz/103616" target="_blank" rel="noopener">Open NJ E-Wealth account</a>
+      <a href="https://phonemequant.com/#services">Services</a>
+      <a href="https://phonemequant.com/#how-it-works">How It Works</a>
+      <a href="https://phonemequant.com/sip-calculator.html">SIP Calculator</a>
+      <a href="https://phonemequant.com/emi-calculator.html">Loan EMI Calculator</a>
+      <a href="https://phonemequant.com/income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="https://phonemequant.com/equity-account-opening.html">How Equity Account Opening Works</a>
+      <a href="https://phonemequant.com/insurance-guide.html">Term vs Health Insurance Guide</a>
+      <a href="https://phonemequant.com/#disclosures">Disclosures</a>
+      <a href="https://phonemequant.com/#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container gp-print-only">
+      <div class="gp-print-brand">
+        <img src="assets/phonemequant-mark-64.png" alt="" width="34" height="34" />
+        <div><strong>PHONEME QUANT</strong><span>Goal plan · Educational illustration</span></div>
+      </div>
+    </div>
+
+    <section class="gp-hero">
+      <div class="container gp-hero-grid">
+        <div class="gp-hero-copy">
+          <p class="breadcrumb"><a href="https://phonemequant.com/">Home</a> / Goal Planner</p>
+          <span class="eyebrow">Goal planning studio · NJ Wealth</span>
+          <h1>Turn a target into a plan you can see.</h1>
+          <p class="lede">Set a goal, use the NJ Wealth risk appetite and see the SIP or lumpsum it could take. Use it as a starting point — not a guarantee and not investment advice.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-lg" href="#planner">Build my plan</a>
+            <a class="btn btn-outline btn-lg" href="#goals">See target plans</a>
+          </div>
+          <ul class="gp-trust-list" aria-label="What the planner covers">
+            <li><strong>6</strong><span>goal templates</span></li>
+            <li><strong>6</strong><span>sample sleeves</span></li>
+            <li><strong data-gp-scheme-count>1,697</strong><span>NJ Wealth schemes</span></li>
+          </ul>
+        </div>
+
+        <aside class="gp-hero-card" aria-label="How the goal planner works">
+          <div class="gp-hero-card-top">
+            <span class="badge">The tool</span>
+            <span class="gp-arn-chip">ARN 352639</span>
+          </div>
+          <h2>Target → SIP → sample mix.</h2>
+          <p>No login, no back-end. The numbers stay in your browser while you explore the plan.</p>
+          <ol class="gp-hero-steps">
+            <li><span class="gp-step-num">01</span><div><strong>Set the goal</strong><small>Target, horizon and what you already have.</small></div></li>
+            <li><span class="gp-step-num">02</span><div><strong>Use the NJ risk profile</strong><small>Four NJ risk-appetite categories; the goal horizon adjusts the sample.</small></div></li>
+            <li><span class="gp-step-num">03</span><div><strong>See the sample</strong><small>SIP and lumpsum split across example schemes.</small></div></li>
+          </ol>
+          <a class="gp-text-link" href="#goals">See target-oriented plans <span aria-hidden="true">→</span></a>
+          <p class="gp-onboard-note">Educational tool only. Sample schemes are illustrative examples, not a recommendation or a SEBI-compliant suitability report.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container">
+        <p>Educational goal planning only · Not investment advice · Sample schemes are illustrative · No assured returns</p>
+      </div>
+    </div>
+
+    <section class="section gp-section" id="goals">
+      <div class="container">
+        <div class="gp-section-head">
+          <div>
+            <span class="eyebrow">Target-oriented plans</span>
+            <h2>Pick the goal you are planning for</h2>
+          </div>
+          <p class="gp-section-note">Each card pre-fills a starting point. Change every assumption to match the real goal — the plan updates as you type.</p>
+        </div>
+        <div class="gp-goal-grid">
+          <button class="gp-goal-card" type="button" data-goal="wealth">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span>
+            <h3>Wealth creation</h3>
+            <p>Build a target corpus over a chosen time horizon.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="gp-goal-card" type="button" data-goal="retirement">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9Z"></path><path d="M12 11v11"></path><path d="M8 22h8"></path></svg></span>
+            <h3>Retirement planning</h3>
+            <p>Work out the corpus you may need at retirement and the SIP to build it.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="gp-goal-card" type="button" data-goal="aum">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="3" y1="20" x2="21" y2="20"></line></svg></span>
+            <h3>AUM corpus</h3>
+            <p>Work backwards from the AUM you want to build.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="gp-goal-card" type="button" data-goal="education">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>
+            <h3>Child education</h3>
+            <p>Plan for a future education cost, with inflation.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="gp-goal-card" type="button" data-goal="home">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg></span>
+            <h3>Home purchase</h3>
+            <p>Plan the down payment or purchase corpus.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="gp-goal-card" type="button" data-goal="emergency">
+            <span class="gp-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+            <h3>Emergency fund</h3>
+            <p>Build a short-term cushion for unexpected expenses.</p>
+            <span>Plan this goal <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt gp-section" id="planner">
+      <div class="container">
+        <div class="gp-section-head">
+          <div>
+            <span class="eyebrow">Plan builder</span>
+            <h2>Build the number</h2>
+          </div>
+          <p class="gp-section-note">These are your assumptions. The planner compounds them monthly and shows the gap. It is not a forecast.</p>
+        </div>
+
+        <div class="gp-planner-grid">
+          <form class="gp-form-card" id="gp-form" novalidate>
+            <div class="gp-form-head">
+              <h3>Your inputs</h3>
+              <span class="gp-form-badge">No login · stays in your browser</span>
+            </div>
+            <div class="gp-field">
+              <label for="gp-goal">Goal type</label>
+              <select id="gp-goal">
+                <option value="wealth">Wealth creation</option>
+                <option value="retirement">Retirement planning</option>
+                <option value="aum">AUM corpus</option>
+                <option value="education">Child education</option>
+                <option value="home">Home purchase</option>
+                <option value="emergency">Emergency fund</option>
+              </select>
+            </div>
+
+            <div class="gp-form-grid">
+              <div class="gp-field gp-nonretire">
+                <label for="gp-target">Target amount</label>
+                <div class="gp-currency"><span>₹</span><input id="gp-target" type="number" min="0" step="10000" inputmode="numeric" /></div>
+                <p class="field-hint">Enter the amount you want at the goal date, or tick below to enter it in today's money and inflate it.</p>
+              </div>
+              <div class="gp-field gp-nonretire">
+                <label for="gp-years">Time to goal (years)</label>
+                <input id="gp-years" type="number" min="1" max="40" step="1" inputmode="numeric" />
+              </div>
+              <div class="gp-field gp-nonretire gp-checkbox-wrap">
+                <label class="gp-checkbox"><input id="gp-target-today" type="checkbox" /><span>My target is in today's money</span></label>
+                <p class="field-hint">If ticked, the target is inflated at the inflation assumption.</p>
+              </div>
+
+              <div class="gp-field gp-retire-only" hidden>
+                <label for="gp-current-age">Current age</label>
+                <input id="gp-current-age" type="number" min="18" max="80" step="1" inputmode="numeric" />
+              </div>
+              <div class="gp-field gp-retire-only" hidden>
+                <label for="gp-retire-age">Retirement age</label>
+                <input id="gp-retire-age" type="number" min="30" max="90" step="1" inputmode="numeric" />
+              </div>
+              <div class="gp-field gp-retire-only" hidden>
+                <label for="gp-life-expectancy">Life expectancy</label>
+                <input id="gp-life-expectancy" type="number" min="40" max="100" step="1" inputmode="numeric" />
+              </div>
+              <div class="gp-field gp-retire-only" hidden>
+                <label for="gp-expense">Current monthly expenses</label>
+                <div class="gp-currency"><span>₹</span><input id="gp-expense" type="number" min="0" step="1000" inputmode="numeric" /></div>
+              </div>
+
+              <div class="gp-field">
+                <label for="gp-existing">Existing corpus</label>
+                <div class="gp-currency"><span>₹</span><input id="gp-existing" type="number" min="0" step="10000" inputmode="numeric" /></div>
+              </div>
+              <div class="gp-field">
+                <label for="gp-current-sip">Current monthly SIP</label>
+                <div class="gp-currency"><span>₹</span><input id="gp-current-sip" type="number" min="0" step="500" inputmode="numeric" /></div>
+              </div>
+
+              <div class="gp-field gp-full">
+                <label for="gp-return" id="gp-return-label">Expected annual return: <strong id="gp-return-val">10%</strong></label>
+                <input id="gp-return" type="range" min="4" max="15" step="0.5" value="10" />
+                <div class="gp-range-row"><span>4%</span><span>15%</span></div>
+              </div>
+              <div class="gp-field">
+                <label for="gp-stepup">Annual step-up: <strong id="gp-stepup-val">5%</strong></label>
+                <input id="gp-stepup" type="range" min="0" max="20" step="1" value="5" />
+                <div class="gp-range-row"><span>0%</span><span>20%</span></div>
+              </div>
+              <div class="gp-field gp-inflation-field" hidden>
+                <label for="gp-inflation">Inflation: <strong id="gp-inflation-val">6%</strong></label>
+                <input id="gp-inflation" type="range" min="0" max="10" step="0.5" value="6" />
+                <div class="gp-range-row"><span>0%</span><span>10%</span></div>
+              </div>
+              <div class="gp-field gp-retire-only" hidden>
+                <label for="gp-post-return">Post-retirement return: <strong id="gp-post-return-val">7%</strong></label>
+                <input id="gp-post-return" type="range" min="4" max="12" step="0.5" value="7" />
+                <div class="gp-range-row"><span>4%</span><span>12%</span></div>
+              </div>
+            </div>
+
+            <div class="gp-form-actions">
+              <button class="btn btn-outline" type="button" id="gp-reset-plan">Reset this goal</button>
+              <span class="field-hint">Nothing you type here is sent to us.</span>
+            </div>
+          </form>
+
+          <aside class="gp-result-card" aria-live="polite">
+            <div class="gp-result-top">
+              <span class="gp-result-label" id="gp-result-label">Target corpus</span>
+              <strong id="gp-target-out">₹1,00,00,000</strong>
+              <small id="gp-result-sub">In 10 years</small>
+              <span class="gp-result-status" id="gp-result-status">—</span>
+            </div>
+            <div class="gp-progress" role="progressbar" aria-labelledby="gp-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="gp-progress-bar"></span>
+            </div>
+            <div class="gp-progress-label" id="gp-progress-label">Current plan covers 0% of the target</div>
+            <div class="gp-result-grid">
+              <div class="gp-result-stat"><span>Current plan</span><strong id="gp-current-out">₹0</strong></div>
+              <div class="gp-result-stat"><span>Gap to target</span><strong id="gp-gap-out">₹1,00,00,000</strong></div>
+              <div class="gp-result-stat"><span>Additional monthly SIP</span><strong id="gp-sip-out">₹0</strong></div>
+              <div class="gp-result-stat"><span>Lumpsum today instead</span><strong id="gp-lumpsum-out">₹0</strong></div>
+            </div>
+            <div class="gp-result-row"><span>Current monthly SIP</span><strong id="gp-current-sip-out">₹0</strong></div>
+            <div class="gp-result-row"><span>Required total monthly SIP</span><strong id="gp-total-sip-out">₹0</strong></div>
+            <div class="gp-result-note" id="gp-result-note">Assumes 10% return and 5% annual step-up. Not a guarantee.</div>
+            <div class="gp-result-actions">
+              <a class="btn btn-primary btn-block" href="https://p.njw.bz/103616" target="_blank" rel="noopener">Open NJ E-Wealth account</a>
+              <button class="btn btn-outline-light btn-block" type="button" id="gp-print-plan">Print / save plan</button>
+              <a class="gp-result-jump" href="#risk">Next: NJ risk profile &amp; sample mix <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="gp-chart-card">
+          <div class="gp-chart-head">
+            <div>
+              <span class="eyebrow">Projection</span>
+              <h3>How the corpus could build</h3>
+            </div>
+            <div class="gp-legend" aria-label="Chart legend">
+              <span class="gp-legend-item"><i class="gp-legend-dot gp-dot-current"></i>Current plan</span>
+              <span class="gp-legend-item"><i class="gp-legend-dot gp-dot-topup"></i>With additional SIP</span>
+              <span class="gp-legend-item"><i class="gp-legend-dot gp-dot-target"></i>Target</span>
+            </div>
+          </div>
+          <div class="gp-chart" id="gp-chart" role="img" aria-label="Projected corpus chart"></div>
+          <p class="field-hint" id="gp-chart-note">Assumes 10% annual return, 5% annual step-up and 6% inflation. Not a guarantee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gp-section" id="risk">
+      <div class="container">
+        <div class="gp-section-head gp-risk-section-head">
+          <div>
+            <span class="eyebrow">NJ Wealth risk profile</span>
+            <h2>Use the risk appetite NJ has assigned</h2>
+          </div>
+          <p class="gp-section-note">Complete the standard NJ Wealth risk-appetite questionnaire in NJ E-Wealth / NJ Client Desk. Then select the category shown there. This page does not repeat NJ's proprietary question bank.</p>
+        </div>
+
+        <div class="gp-print-only gp-print-section-title">NJ Wealth risk profile</div>
+        <div class="gp-risk-grid">
+          <div class="gp-risk-questions" id="gp-risk-questions">
+            <div class="gp-risk-source-card">
+              <span class="badge">NJ standard</span>
+              <h3>Where to complete it</h3>
+              <p>Open the NJ E-Wealth account or the NJ Client Desk app and complete the <strong>Risk Appetite Questionnaire</strong>. Your NJ Wealth partner can also send the questionnaire link from the Partner Desk.</p>
+              <a class="btn btn-outline" href="https://ewa.njindiaonline.com/" target="_blank" rel="noopener">Open NJ E-Wealth <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+              <p class="field-hint">After completing it, NJ records the risk appetite as Conservative, Moderate, Aggressive or Very Aggressive. Select that category below.</p>
+            </div>
+            <fieldset class="gp-question gp-risk-category-fieldset">
+              <legend>Select the NJ risk appetite</legend>
+              <div class="gp-risk-categories">
+                <label class="gp-risk-category"><input type="radio" name="gp-risk-category" value="conservative" /><span><strong>Conservative</strong><small>A debt-oriented mix for capital stability and a shorter horizon.</small></span></label>
+                <label class="gp-risk-category"><input type="radio" name="gp-risk-category" value="moderate" /><span><strong>Moderate</strong><small>A balanced mix with a meaningful debt cushion.</small></span></label>
+                <label class="gp-risk-category"><input type="radio" name="gp-risk-category" value="aggressive" /><span><strong>Aggressive</strong><small>An equity-led mix for a longer horizon with more tolerance for volatility.</small></span></label>
+                <label class="gp-risk-category"><input type="radio" name="gp-risk-category" value="very-aggressive" /><span><strong>Very Aggressive</strong><small>A high-equity mix for a long horizon; expect larger swings.</small></span></label>
+              </div>
+            </fieldset>
+            <p class="field-hint">The category must be the one recorded by NJ's standard questionnaire. The sample mix below then applies the goal horizon.</p>
+          </div>
+
+          <aside class="gp-risk-result" aria-live="polite">
+            <div class="gp-risk-head">
+              <span class="gp-risk-badge" id="gp-risk-badge">Moderate</span>
+              <span class="gp-risk-source" id="gp-risk-source">NJ Wealth</span>
+            </div>
+            <p class="gp-risk-description" id="gp-risk-description">A balanced mix with a meaningful debt cushion.</p>
+            <div class="gp-risk-meter" id="gp-risk-meter" role="img" aria-label="Sample mix from conservative to very aggressive"></div>
+            <div class="gp-risk-summary">
+              <div><span>NJ risk appetite</span><strong id="gp-risk-base">Moderate</strong></div>
+              <div><span>Sample mix for this goal</span><strong id="gp-risk-final">Moderate</strong></div>
+              <div><span>Time horizon</span><strong id="gp-risk-years">10 years</strong></div>
+            </div>
+            <div class="gp-risk-alloc" id="gp-risk-alloc"></div>
+            <p class="gp-risk-note" id="gp-risk-note">The risk appetite comes from NJ's standard questionnaire. The sample mix applies the goal horizon. This is an illustration, not a recommendation or a SEBI-compliant risk assessment.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt gp-section" id="sample">
+      <div class="container">
+        <div class="gp-section-head">
+          <div>
+            <span class="eyebrow">Sample portfolio</span>
+            <h2>An illustrative mix for this goal</h2>
+          </div>
+          <p class="gp-section-note">Scheme names are examples from the NJ Wealth catalogue. Change any of them within the same category. This is not a recommendation or a ranked list.</p>
+        </div>
+
+        <div class="gp-sample-card">
+          <div class="gp-sample-top">
+            <div>
+              <strong id="gp-sample-profile">Moderate</strong>
+              <span id="gp-sample-horizon">10-year horizon</span>
+            </div>
+            <div class="gp-sample-tools">
+              <button class="btn btn-outline" type="button" id="gp-reset-sample">Reset sample schemes</button>
+            </div>
+          </div>
+          <div class="gp-table-wrap">
+            <table class="gp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Sleeve</th>
+                  <th scope="col">Sample scheme</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col" id="gp-sip-head">Additional SIP</th>
+                  <th scope="col">Lumpsum today</th>
+                </tr>
+              </thead>
+              <tbody id="gp-sample-body"></tbody>
+              <tfoot id="gp-sample-foot"></tfoot>
+            </table>
+          </div>
+          <p class="gp-sample-note" id="gp-sample-note">The SIP and lumpsum columns are alternatives: use one route, not both, for the same gap. Amounts are illustrative.</p>
+          <div class="gp-print-disclaimer">
+            <strong>Important:</strong> This is an educational illustration. It is not investment advice, a recommendation, a SEBI-compliant risk assessment or a suitability report. Sample schemes are illustrative examples, not rankings. Review with a SEBI-registered investment adviser before acting. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.
+          </div>
+          <div class="gp-sample-actions">
+            <button class="btn btn-primary" type="button" id="gp-print-plan-2">Print / save plan</button>
+            <a class="btn btn-outline" id="gp-whatsapp" href="https://wa.me/918527095766?text=Hello%20Phoneme%20Quant%2C%20I%20would%20like%20to%20discuss%20a%20goal%20plan." target="_blank" rel="noopener">Discuss on WhatsApp</a>
+            <a class="btn btn-outline" href="./">See the fund directory</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gp-section" id="how">
+      <div class="container">
+        <div class="gp-section-head">
+          <div>
+            <span class="eyebrow">How it works</span>
+            <h2>Three steps, then a conversation</h2>
+          </div>
+          <p class="gp-section-note">The planner gives you a number to discuss. It does not replace a full suitability review or scheme-level due diligence.</p>
+        </div>
+        <div class="gp-step-grid">
+          <article class="gp-step">
+            <span class="gp-step-num">01</span>
+            <h3>Set the target</h3>
+            <p>Pick a target goal, horizon and assumptions. Add what you already hold and any current SIP.</p>
+          </article>
+          <article class="gp-step">
+            <span class="gp-step-num">02</span>
+            <h3>See the gap</h3>
+            <p>The tool shows the projected corpus, the gap, the additional SIP and a lumpsum alternative.</p>
+          </article>
+          <article class="gp-step">
+            <span class="gp-step-num">03</span>
+            <h3>Review the sample</h3>
+            <p>Use the NJ risk appetite, see the sample mix and swap the illustrative schemes if you prefer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt gp-section" id="faq">
+      <div class="container">
+        <div class="gp-section-head">
+          <div>
+            <span class="eyebrow">Questions</span>
+            <h2>Good to know</h2>
+          </div>
+          <p class="gp-section-note">Short answers to the compliance and method questions clients usually ask.</p>
+        </div>
+        <div class="gp-faq">
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">Is this investment advice? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>No. It is an educational planning tool. It is not investment advice, a recommendation, a SEBI-compliant risk assessment or a suitability report. Please review any plan with a SEBI-registered investment adviser before acting.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">How are the sample schemes chosen? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>They are illustrative examples picked from broad categories in the NJ Wealth mutual fund catalogue. They are not ranked or recommended. You can change each sample scheme from the same category, but suitability and final selection require a fuller assessment.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">What return does the planner assume? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>You choose it. The planner compounds that assumption and applies the step-up you enter. It is not a forecast or a guarantee. Mutual fund returns vary; the value of investments can go down as well as up.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">Does it account for my existing corpus and SIP? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>Yes. The existing corpus is grown at the assumed return and the current monthly SIP is projected with the step-up. The gap is then shown alongside the additional SIP or lumpsum.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">Where does the risk profile come from? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>It comes from the risk-appetite category recorded by NJ Wealth's standard questionnaire in NJ E-Wealth or NJ Client Desk. The tool uses NJ's four categories — Conservative, Moderate, Aggressive and Very Aggressive — and does not reproduce NJ's proprietary question bank. The sample mix is illustrative.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" tabindex="0" role="button">Is my data sent to Phoneme Quant? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-a"><p>No. The calculations run in your browser. The values you enter are not sent to us. If you choose to message us on WhatsApp, the message is under your control.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-navy" id="disclosures">
+      <div class="container">
+        <span class="eyebrow">Regulatory disclosures</span>
+        <h2>Important information</h2>
+        <p style="max-width:780px;">This goal planner is an educational and discussion tool. It is not investment advice, a recommendation of any scheme, a SEBI-compliant risk assessment or a suitability report, and it does not create an adviser-client relationship. Sample schemes are illustrative examples from the NJ Wealth catalogue, not rankings. Phoneme Quant is a mutual fund distributor (AMFI ARN 352639); distribution is through NJ Wealth / NJ India Invest Private Limited (AMFI ARN 0155). The distributor may receive commission. Review any plan with a SEBI-registered investment adviser before acting.</p>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-controls="gp-disc-1">Projection assumptions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="accordion-panel" id="gp-disc-1"><div class="accordion-panel-inner"><p>Projections use the return, inflation, step-up and post-retirement return you enter. They are nominal, before tax and before expense ratios, exit loads and other costs. They do not account for the timing of real cash flows. They are not forecasts or guarantees.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-controls="gp-disc-2">Sample portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="accordion-panel" id="gp-disc-2"><div class="accordion-panel-inner"><p>The sample mix uses broad categories and illustrative schemes. It is not a recommendation, ranking or suitability assessment. You must read the scheme information document and riskometer. Final scheme selection and suitability require a full assessment.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-controls="gp-disc-3">Mutual fund risk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="accordion-panel" id="gp-disc-3"><div class="accordion-panel-inner"><p>Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance is not an indicator of future returns. No return, corpus or scheme is assured.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="assets/phonemequant-mark-64.png" alt="Phoneme Quant logo" width="40" height="40" />
+            <strong>Phoneme Quant</strong>
+          </div>
+          <p>Equity broking support, mutual fund and insurance distribution, and loan referral assistance in the disclosed capacity. No PMS, investment advisory or research services are offered.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" aria-label="Phoneme Quant on Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37a4 4 0 1 1-7.914 1.174A4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="https://facebook.com" aria-label="Phoneme Quant on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="https://linkedin.com" aria-label="Phoneme Quant on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Tools &amp; Guides</h4>
+          <ul>
+            <li><a href="goal-planner.html">Goal Planner</a></li>
+            <li><a href="risk-profile.html">NJ Risk Profile</a></li>
+            <li><a href="./">Mutual Fund Directory</a></li>
+            <li><a href="https://phonemequant.com/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="https://phonemequant.com/emi-calculator.html">Loan EMI Calculator</a></li>
+            <li><a href="https://phonemequant.com/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="https://phonemequant.com/equity-account-opening.html">How Equity Account Opening Works</a></li>
+            <li><a href="https://phonemequant.com/insurance-guide.html">Term vs Health Insurance Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li>Unit No - 614, Tower B, Advant IT Park, Sector 142, Noida, Uttar Pradesh 201305</li>
+            <li><a href="tel:+918527095766">+91 85270 95766</a></li>
+            <li><a href="mailto:phonemequant@gmail.com">phonemequant@gmail.com</a></li>
+            <li><a href="https://phonemequant.com/#disclosures">Regulatory disclosures</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Phoneme Quant Private Limited. All rights reserved. GST: 09AANCP8175H1ZQ, Version: 0.4
+      </div>
+    </div>
+  </footer>
+  <a class="float-cta" href="https://wa.me/918527095766?text=Hello%20Phoneme%20Quant%2C%20I%20have%20a%20query." target="_blank" rel="noopener" aria-label="Chat with Phoneme Quant on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.25-8.22 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.53-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31s-.87.85-.87 2.08.89 2.41 1.02 2.58c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg> <span>Chat on WhatsApp</span>
+  </a>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
