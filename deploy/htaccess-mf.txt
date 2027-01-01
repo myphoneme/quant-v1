@@ -1,0 +1,16 @@
+# Add inside <IfModule mod_rewrite.c> of the live main-site .htaccess,
+# before the generic Force HTTPS rule.
+#
+# Old main-portal mutual-fund URLs now live on the mutual-fund portal.
+# The HTML pages in the main document root also carry a meta-refresh fallback;
+# these server rules are the preferred 301 path once the portal is live.
+
+  # --- phonemequant.com mutual-fund URLs -> mf.phonemequant.com ---
+  RewriteCond %{HTTP_HOST} ^(www\.)?phonemequant\.com$ [NC]
+  RewriteRule ^mutual-funds\.html$ https://mf.phonemequant.com/ [L,R=301]
+  RewriteCond %{HTTP_HOST} ^(www\.)?phonemequant\.com$ [NC]
+  RewriteRule ^mutual-funds/?$ https://mf.phonemequant.com/ [L,R=301]
+  RewriteCond %{HTTP_HOST} ^(www\.)?phonemequant\.com$ [NC]
+  RewriteRule ^goal-planner\.html$ https://mf.phonemequant.com/goal-planner.html [L,R=301]
+  RewriteCond %{HTTP_HOST} ^(www\.)?phonemequant\.com$ [NC]
+  RewriteRule ^goal-planner/?$ https://mf.phonemequant.com/goal-planner.html [L,R=301]
