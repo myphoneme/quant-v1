@@ -1,0 +1,77 @@
+name: deploy-mf
+
+# Deploys mf-site/ to mf.phonemequant.com over FTPS.
+#
+# The subdomain's document root is /public_html/mf.phonemequant.com/ on the same
+# cPanel account as the main site, so it reuses the same repository secrets:
+#   FTP_SERVER     cpanel.myphoneme.com
+#   FTP_USERNAME   the cPanel/FTP account
+#   FTP_PASSWORD   its password
+#
+# Only the mf document root is touched. The main site is deployed by deploy-site.yml,
+# which excludes mf-site/ so the two can never overwrite each other.
+#
+# The certificate is not handled here. It is a manually installed Let's Encrypt
+# certificate and must be renewed in cPanel (SSL/TLS) before it expires.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mf-site/**"
+      - ".github/workflows/deploy-mf.yml"
+
+concurrency:
+  group: deploy-mf
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy mf-site over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # The host's certificate does not match cpanel.myphoneme.com, so encrypt
+          # without pinning the certificate name. The session is still TLS.
+          security: loose
+          local-dir: ./mf-site/
+          server-dir: /public_html/mf.phonemequant.com/
+          # Never wipe the document root: only files this action previously
+          # uploaded are ever removed.
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git/**
+            **/.DS_Store
+            **/*.zip
+
+      - name: Verify the deployed site
+        run: |
+          set -euo pipefail
+          check() {
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://mf.phonemequant.com$1")
+            echo "$1 -> $code"
+            [ "$code" = "200" ]
+          }
+          for attempt in 1 2 3 4 5 6; do
+            if check / && check /goal-planner.html && check /risk-profile.html && check /assets/mf-catalog.json; then
+              # http must redirect to https
+              redirect=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 http://mf.phonemequant.com/)
+              echo "http:// -> $redirect"
+              [ "$redirect" = "301 https://mf.phonemequant.com/" ]
+              exit 0
+            fi
+            echo "not ready yet (attempt $attempt); waiting"
+            sleep 10
+          done
+          echo "deployed, but the mf site did not pass the checks"
+          exit 1

@@ -78,3 +78,7 @@ Repository settings needed:
 The workflow cannot run until the changes are committed and pushed. The current
 workspace remote (`myphoneme/quant-v1`) is not reachable and the saved GitHub token
 returns 401, so push or upload has to be done with the owner's credentials.
+
+> **Update:** section 4 above is superseded. The mf site now deploys with
+> `.github/workflows/deploy-mf.yml` (FTPS, same `FTP_*` secrets, server dir
+> `/public_html/mf.phonemequant.com/`); no `MF_SERVER_DIR` variable is needed.
